@@ -1,0 +1,2328 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Happy 34th Birthday, Papip! 🎂💌</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond, Quicksand, Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. THEME VARIABLES & ZERO-SCROLL 100DVH VIEWPORT LOCK
+       ========================================================================== */
+    :root,
+    body[data-theme="sky"] {
+      --bg-base: #F6F9FE;
+      --gingham-a: rgba(186, 211, 245, 0.42);
+      --gingham-b: rgba(147, 184, 235, 0.28);
+      --card-bg: #FFFFFF;
+      --card-sub: #F0F5FD;
+      --primary: #4A6FA5;
+      --primary-dark: #2E4A75;
+      --accent: #D6456B;
+      --accent-soft: #FCE7EE;
+      --text-main: #25344B;
+      --text-muted: #64748B;
+      --border-color: #B9CEEC;
+      --tape-color: rgba(255, 236, 179, 0.85);
+    }
+
+    body[data-theme="matcha"] {
+      --bg-base: #FFF9FB;
+      --gingham-a: rgba(212, 232, 206, 0.48);
+      --gingham-b: rgba(248, 205, 221, 0.36);
+      --card-bg: #FFFFFF;
+      --card-sub: #F4F9F2;
+      --primary: #66885A;
+      --primary-dark: #435D3A;
+      --accent: #D86284;
+      --accent-soft: #FDE8EF;
+      --text-main: #2F3E2E;
+      --text-muted: #677765;
+      --border-color: #C3D8BC;
+      --tape-color: rgba(248, 210, 224, 0.85);
+    }
+
+    body[data-theme="maroon"] {
+      --bg-base: #4E131D;
+      --gingham-a: rgba(122, 30, 45, 0.52);
+      --gingham-b: rgba(65, 14, 23, 0.6);
+      --card-bg: #FCF6EE;
+      --card-sub: #F5E8DC;
+      --primary: #8B2635;
+      --primary-dark: #5B141F;
+      --accent: #C94A5A;
+      --accent-soft: #F9E2E5;
+      --text-main: #3A161C;
+      --text-muted: #785057;
+      --border-color: #D9BBAE;
+      --tape-color: rgba(232, 206, 178, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100dvh;
+      width: 100vw;
+      margin: 0;
+      padding: 0;
+      overflow: hidden !important;
+      font-family: 'Quicksand', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-main);
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Pastel Gingham Background */
+    body {
+      background-image:
+        linear-gradient(90deg, var(--gingham-a) 50%, transparent 50%),
+        linear-gradient(var(--gingham-b) 50%, transparent 50%);
+      background-size: 34px 34px;
+    }
+
+    /* Vintage Maroon Crumpled Paper Texture */
+    body[data-theme="maroon"]::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,0.07) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(0,0,0,0.25) 0%, transparent 50%),
+        repeating-linear-gradient(135deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 2px, transparent 2px, transparent 9px);
+    }
+
+    .font-serif-editorial {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .font-handwriting {
+      font-family: 'Caveat', cursive;
+    }
+
+    .browser-window {
+      background-color: var(--card-bg);
+      border: 2.5px solid var(--border-color);
+      box-shadow: 0 18px 40px -10px rgba(37, 52, 75, 0.2), 6px 6px 0px var(--border-color);
+    }
+
+    .interactive-btn {
+      position: relative;
+      z-index: 30;
+      pointer-events: auto;
+      cursor: pointer;
+    }
+
+    .deco-nonblocking {
+      pointer-events: none;
+    }
+
+    .slide-panel {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+    .slide-panel.slide-active {
+      display: flex !important;
+      animation: slideFadeIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .polaroid-mini {
+      background: #FFFFFF;
+      padding: 6px 6px 16px 6px;
+      border: 1px solid rgba(0,0,0,0.08);
+      box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+    }
+
+    .washi-strip {
+      position: absolute;
+      width: 68px;
+      height: 18px;
+      background: var(--tape-color);
+      border-left: 2px dashed rgba(255,255,255,0.6);
+      border-right: 2px dashed rgba(255,255,255,0.6);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .lined-note {
+      background-color: #FFFDF8;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 25px,
+        #E4ECF7 26px
+      );
+      line-height: 26px;
+    }
+
+    /* YouTube Player Shell:
+       Must stay >= 200x113px and never display:none so YouTube allows continuous playback! */
+    .yt-dock-offscreen {
+      position: fixed;
+      bottom: 8px;
+      left: -260px;
+      width: 220px;
+      height: 124px;
+      z-index: 1;
+      pointer-events: none;
+    }
+    .yt-dock-inline {
+      position: relative;
+      left: auto;
+      bottom: auto;
+      width: 210px;
+      height: 118px;
+      z-index: 25;
+      pointer-events: auto;
+    }
+    @media (min-width: 640px) {
+      .yt-dock-inline {
+        width: 240px;
+        height: 135px;
+      }
+    }
+
+    /* ==========================================================================
+       2. KEYFRAME ANIMATIONS
+       ========================================================================== */
+    @keyframes floatGentle {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.5deg); }
+    }
+    .animate-float {
+      animation: floatGentle 3.2s ease-in-out infinite;
+    }
+
+    @keyframes bounceSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-bounce-soft {
+      animation: bounceSoft 2s ease-in-out infinite;
+    }
+
+    @keyframes spinDisc {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spinning {
+      animation: spinDisc 4s linear infinite;
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% { transform: scale(1) rotate(-2deg); opacity: 1; }
+      50% { transform: scale(1.1, 0.93) rotate(2deg); opacity: 0.92; }
+    }
+    .candle-flame {
+      transform-origin: center bottom;
+      animation: flameFlicker 0.85s ease-in-out infinite;
+    }
+
+    @keyframes smokeUp {
+      0% { opacity: 0.85; transform: translateY(0) scale(0.7); }
+      100% { opacity: 0; transform: translateY(-28px) scale(1.5); }
+    }
+    .smoke-puff {
+      animation: smokeUp 1.3s ease-out forwards;
+    }
+
+    @keyframes slideFadeIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(6px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .thin-scroll::-webkit-scrollbar {
+      width: 5px;
+    }
+    .thin-scroll::-webkit-scrollbar-thumb {
+      background: var(--border-color);
+      border-radius: 999px;
+    }
+  </style>
+</head>
+
+<body data-theme="sky" class="flex flex-col items-center justify-center p-2.5 sm:p-5 select-none">
+
+  <!-- Confetti Canvas Overlay -->
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 -translate-y-3">
+    <div class="px-4 py-2 rounded-full shadow-lg text-xs sm:text-sm font-bold flex items-center gap-2 border-2"
+         style="background: var(--card-bg); color: var(--text-main); border-color: var(--primary);">
+      <span id="toast-icon">✨</span>
+      <span id="toast-text">Tersimpan!</span>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       CENTERED SINGLE-VIEWPORT RETRO BROWSER CARD (100dvh, ZERO PAGE SCROLL)
+       ======================================================================== -->
+  <main class="browser-window relative z-10 w-full max-w-[820px] flex-1 max-h-[640px] sm:max-h-[600px] rounded-3xl flex flex-col overflow-hidden">
+
+    <!-- TOP RETRO BROWSER CHROME BAR -->
+    <header class="shrink-0 px-3.5 sm:px-5 py-2.5 border-b-2 flex items-center justify-between gap-2 relative z-20"
+            style="background-color: var(--card-sub); border-color: var(--border-color);">
+      <div class="flex items-center gap-1.5 shrink-0 deco-nonblocking">
+        <span class="w-3 h-3 rounded-full bg-rose-400 border border-black/10"></span>
+        <span class="w-3 h-3 rounded-full bg-amber-300 border border-black/10"></span>
+        <span class="w-3 h-3 rounded-full bg-emerald-400 border border-black/10"></span>
+      </div>
+
+      <div class="flex-1 max-w-[230px] sm:max-w-[350px] px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold truncate text-center flex items-center justify-center gap-1.5"
+           style="background-color: var(--card-bg); color: var(--text-muted); border: 1.5px solid var(--border-color);">
+        <span>🔒</span>
+        <span class="truncate">for-papip-with-love.34/mas-keenan</span>
+      </div>
+
+      <button id="sound-toggle-btn" type="button" onclick="window.app && window.app.toggleMusic()" title="Suara / Musik"
+              class="interactive-btn w-8 h-8 rounded-full flex items-center justify-center text-xs sm:text-sm font-bold border transition hover:scale-105"
+              style="background-color: var(--card-bg); border-color: var(--border-color); color: var(--primary);">
+        🔊
+      </button>
+    </header>
+
+    <!-- ======================================================================
+         MIDDLE STAGE: 8 SLIDES
+         ====================================================================== -->
+    <div class="flex-1 min-h-0 relative overflow-hidden p-4 sm:p-6 flex items-center justify-center">
+
+      <!-- ====================================================================
+           SLIDE 1: COVER (CHIBI COUPLE + START SURPRISE BUTTON)
+           ==================================================================== -->
+      <section id="slide-1" class="slide-panel slide-active flex-col items-center justify-center text-center relative">
+        <svg class="deco-nonblocking w-7 h-7 sm:w-9 sm:h-9 absolute top-1 left-2 sm:left-5 animate-float" viewBox="0 0 32 32" fill="none">
+          <path d="M16 2L19.5 11.5L29 12.5L21.8 18.8L24 28L16 23L8 28L10.2 18.8L3 12.5L12.5 11.5L16 2Z" fill="#FBBF24" stroke="#D97706" stroke-width="1.5"/>
+        </svg>
+        <svg class="deco-nonblocking w-7 h-7 sm:w-8 sm:h-8 absolute top-2 right-3 sm:right-6 animate-float" style="animation-delay: 0.7s;" viewBox="0 0 24 24" fill="var(--accent)">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <svg class="deco-nonblocking w-10 h-10 absolute bottom-1 left-3 sm:left-8 opacity-85 animate-float" style="animation-delay: 1.1s;" viewBox="0 0 48 48" fill="none">
+          <path d="M24 22 C16 14, 6 16, 8 24 C10 30, 18 27, 24 22 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+          <path d="M24 22 C32 14, 42 16, 40 24 C38 30, 30 27, 24 22 Z" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+          <path d="M22 24 L15 39 L20 36 L24 25 L28 36 L33 39 L26 24" fill="var(--accent)"/>
+          <circle cx="24" cy="22" r="3.5" fill="var(--accent)"/>
+        </svg>
+
+        <span class="px-3 py-0.5 rounded-full text-[11px] font-bold tracking-wider mb-1.5"
+              style="background-color: var(--accent-soft); color: var(--accent);">
+          30 November 1992 • 30 November 2026
+        </span>
+
+        <h1 class="font-serif-editorial italic text-2xl sm:text-4xl md:text-[42px] font-bold leading-tight mb-1.5" style="color: var(--primary-dark);">
+          HAPPY 34TH BIRTHDAY, <span id="cover-bf-name" style="color: var(--accent);">PAPIP!</span>
+        </h1>
+
+        <p id="cover-subtitle" class="text-[11px] sm:text-xs max-w-lg mx-auto mb-2 font-medium leading-relaxed" style="color: var(--text-muted);">
+          34 years of being alive, and somehow, I got lucky enough to be part of your story. A little birthday gift, made with so much love (and a little bit of drama), by Adek. For my favorite old man, my favorite person, and my Papip.
+        </p>
+
+        <!-- Cute SVG Chibi Couple Illustration -->
+        <div class="my-1 animate-float deco-nonblocking">
+          <svg class="w-40 h-28 sm:w-48 sm:h-32 mx-auto" viewBox="0 0 240 165" fill="none">
+            <path d="M120 22 C116 15, 106 17, 106 25 C106 32, 120 40, 120 40 C120 40, 134 32, 134 25 C134 17, 124 15, 120 22 Z" fill="#FF6B8B"/>
+            <path d="M52 40 C49 35, 43 37, 43 42 C43 46, 52 51, 52 51 C52 51, 61 46, 61 42 C61 37, 55 35, 52 40 Z" fill="#FFB3C6"/>
+            <path d="M188 38 C185 33, 179 35, 179 40 C179 44, 188 49, 188 49 C188 49, 197 44, 197 40 C197 35, 191 33, 188 38 Z" fill="#FFB3C6"/>
+
+            <!-- Girl Chibi (Adek - Left) -->
+            <g transform="translate(36, 44)">
+              <path d="M14 48 C10 75, 16 95, 24 98 L68 98 C76 95, 82 75, 78 48 Z" fill="#4A3531"/>
+              <path d="M26 84 C26 74, 66 74, 66 84 L70 108 L22 108 Z" fill="#FADCE0" stroke="#3D2C2E" stroke-width="2.5"/>
+              <circle cx="46" cy="52" r="28" fill="#FFE7D6" stroke="#3D2C2E" stroke-width="2.5"/>
+              <path d="M18 48 C20 24, 72 24, 74 48 C66 38, 56 44, 46 37 C36 44, 26 38, 18 48 Z" fill="#4A3531"/>
+              <circle cx="36" cy="54" r="3" fill="#3D2C2E"/>
+              <circle cx="56" cy="54" r="3" fill="#3D2C2E"/>
+              <ellipse cx="29" cy="60" rx="4.5" ry="2.4" fill="#FF9AA2" opacity="0.75"/>
+              <ellipse cx="63" cy="60" rx="4.5" ry="2.4" fill="#FF9AA2" opacity="0.75"/>
+              <path d="M42 61 Q46 66 50 61" stroke="#3D2C2E" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            </g>
+
+            <!-- Boyfriend Chibi with Party Hat (Papip - Right) -->
+            <g transform="translate(114, 42)">
+              <path d="M24 86 C24 76, 68 76, 68 86 L72 110 L20 110 Z" fill="#DCE8F8" stroke="#3D2C2E" stroke-width="2.5"/>
+              <circle cx="46" cy="54" r="28" fill="#FFE7D6" stroke="#3D2C2E" stroke-width="2.5"/>
+              <path d="M17 50 C17 24, 75 24, 75 50 C68 39, 58 43, 48 36 C38 43, 25 39, 17 50 Z" fill="#2D2424"/>
+              <polygon points="46,4 34,27 58,27" fill="#FF8B94" stroke="#3D2C2E" stroke-width="2" stroke-linejoin="round"/>
+              <circle cx="46" cy="3" r="3.5" fill="#FFD166" stroke="#3D2C2E" stroke-width="1.5"/>
+              <circle cx="36" cy="56" r="3" fill="#3D2C2E"/>
+              <circle cx="56" cy="56" r="3" fill="#3D2C2E"/>
+              <ellipse cx="29" cy="62" rx="4.5" ry="2.4" fill="#FF9AA2" opacity="0.75"/>
+              <ellipse cx="63" cy="62" rx="4.5" ry="2.4" fill="#FF9AA2" opacity="0.75"/>
+              <path d="M41 63 Q46 68 51 63" stroke="#3D2C2E" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+            </g>
+          </svg>
+        </div>
+
+        <button id="start-btn" type="button" onclick="window.app && window.app.startSurprise()"
+                class="interactive-btn animate-bounce-soft mt-1.5 px-8 py-2.5 rounded-full font-bold text-sm sm:text-base text-white tracking-wider shadow-lg hover:scale-105 active:scale-95 transition flex items-center gap-2"
+                style="background-color: var(--primary); box-shadow: 0 5px 0 var(--primary-dark);">
+          <span>START SURPRISE ✨</span>
+        </button>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 2: 02 OUR SONG — DUA RIBU SATU KALI (VINYL + VISIBLE YT BOX)
+           ==================================================================== -->
+      <section id="slide-2" class="slide-panel flex-col items-center justify-center text-center">
+        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em]" style="color: var(--primary);">
+          🎵 02 Our Song — Dua Ribu Satu Kali 🎵
+        </span>
+        <h2 class="font-serif-editorial italic text-xl sm:text-3xl font-bold mb-1" style="color: var(--primary-dark);">
+          <span id="song-title-display">Dua Ribu Satu Kali</span> — <span id="song-artist-display" style="color: var(--accent);">Adrian Khalif</span>
+        </h2>
+
+        <!-- Vinyl Disc + Visible Mini YouTube Player Slot -->
+        <div class="my-1.5 flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+          <!-- Spinning Vinyl + Tonearm -->
+          <div class="relative flex items-center justify-center">
+            <button id="vinyl-tap-btn" type="button" onclick="window.app && window.app.toggleMusic()"
+                    class="interactive-btn relative w-28 h-28 sm:w-32 sm:h-32 rounded-full focus:outline-none">
+              <svg id="vinyl-svg" class="w-full h-full drop-shadow-lg" viewBox="0 0 180 180" fill="none">
+                <circle cx="90" cy="90" r="86" fill="#18181B" stroke="#09090B" stroke-width="2"/>
+                <circle cx="90" cy="90" r="75" stroke="#27272A" stroke-width="1.2"/>
+                <circle cx="90" cy="90" r="64" stroke="#3F3F46" stroke-width="1"/>
+                <circle cx="90" cy="90" r="53" stroke="#27272A" stroke-width="1.2"/>
+                <path d="M30 40 A76 76 0 0 1 72 18 L81 54 A36 36 0 0 0 61 65 Z" fill="rgba(255,255,255,0.12)"/>
+                <path d="M150 140 A76 76 0 0 1 108 162 L99 126 A36 36 0 0 0 119 115 Z" fill="rgba(255,255,255,0.12)"/>
+                <circle cx="90" cy="90" r="32" fill="var(--accent)" stroke="#FFFDF9" stroke-width="2"/>
+                <text x="90" y="85" text-anchor="middle" fill="#FFFFFF" font-size="7" font-weight="700">2001 KALI</text>
+                <text x="90" y="101" text-anchor="middle" fill="#FFE4E6" font-size="6.5">♥ PAPIP &amp; ADEK ♥</text>
+                <circle cx="90" cy="90" r="5" fill="#FFFDF9"/>
+              </svg>
+            </button>
+
+            <svg id="tonearm-svg" class="deco-nonblocking w-12 h-18 absolute -right-3 -top-1 transition-transform duration-500 origin-top-right"
+                 style="transform: rotate(-18deg);" viewBox="0 0 70 100" fill="none">
+              <circle cx="52" cy="16" r="10" fill="#CBD5E1" stroke="#3D2C2E" stroke-width="2"/>
+              <path d="M52 16 L46 58 L26 78" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+              <rect x="18" y="74" width="12" height="8" rx="2" transform="rotate(-40 18 74)" fill="var(--accent)"/>
+            </svg>
+          </div>
+
+          <!-- Visible YouTube Embed Slot (240x135px on desktop, 210x118px on mobile so YouTube never blocks playback) -->
+          <div id="yt-inline-slot" class="hidden rounded-2xl overflow-hidden border-2 shadow-md bg-black flex items-center justify-center"
+               style="border-color: var(--border-color);">
+            <!-- #yt-player-shell gets docked right here when YouTube URL is set -->
+          </div>
+        </div>
+
+        <!-- Song Story & Highlighted Original Indonesian Lyric (No English translation) -->
+        <div class="w-full max-w-xl rounded-2xl px-3.5 py-2 border mb-2 overflow-y-auto max-h-[140px] thin-scroll"
+             style="background-color: var(--card-sub); border-color: var(--border-color);">
+          <p id="song-lyric-display" class="font-handwriting text-lg sm:text-xl font-bold leading-snug mb-1" style="color: var(--accent);">
+            “Dua ribu satu kali, ku jatuh cinta lagi...”
+          </p>
+          <p id="song-story-display" class="text-[11px] sm:text-xs font-medium leading-relaxed text-slate-700">
+            Kalau hubungan kita punya soundtrack, Adek mau lagu ini jadi salah satunya. Karena walaupun kadang Adek marah-marah, kadang grrrr, kadang Papip bikin kesel, ujung-ujungnya Adek tetap mau ngobrol lagi sama Papip. Tetap mau ketawa bareng, tetap mau dimengerti, dan tetap mau belajar memahami Papip juga. <em class="font-semibold" style="color: var(--primary-dark);">Because even on our grrr days, I still want it to be you.</em>
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <button id="vinyl-play-pill" type="button" onclick="window.app && window.app.toggleMusic()"
+                  class="interactive-btn px-5 py-1.5 rounded-full text-xs font-bold text-white shadow-md hover:scale-105 transition flex items-center gap-2"
+                  style="background-color: var(--primary);">
+            <span id="vinyl-play-icon">▶</span>
+            <span id="vinyl-play-label">Play Music</span>
+          </button>
+          <span id="yt-status-pill" class="px-3 py-1 rounded-full text-[11px] font-bold border"
+                style="background-color: var(--card-bg); border-color: var(--border-color); color: var(--text-muted);">
+            🎹 Music Box (Tempel link YouTube / MP3 di Edit &amp; Foto)
+          </span>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 3: 01 MAKE A WISH, PAPIP! (INTERACTIVE BIRTHDAY CAKE)
+           ==================================================================== -->
+      <section id="slide-3" class="slide-panel flex-col items-center justify-center text-center">
+        <span id="cake-badge" class="px-3 py-0.5 rounded-full text-[11px] font-bold mb-1"
+              style="background-color: var(--accent-soft); color: var(--accent);">
+          🕯️ 01 Make a Wish, Papip!
+        </span>
+        <h2 class="font-serif-editorial italic text-2xl sm:text-4xl font-bold" style="color: var(--primary-dark);">
+          Make a Wish, Papip!
+        </h2>
+
+        <button id="cake-tap-btn" type="button" onclick="window.app && window.app.blowCandle()"
+                class="interactive-btn relative my-1 focus:outline-none transition-transform hover:scale-105 active:scale-95">
+          <svg class="w-40 h-32 sm:w-48 sm:h-36 mx-auto" viewBox="0 0 220 185" fill="none">
+            <ellipse cx="110" cy="166" rx="86" ry="11" fill="#E2E8F0"/>
+            <ellipse cx="110" cy="163" rx="78" ry="8" fill="#FFFFFF" stroke="#3D2C2E" stroke-width="2"/>
+
+            <rect x="42" y="114" width="136" height="46" rx="12" fill="#DCE8F8" stroke="#3D2C2E" stroke-width="2.5"/>
+            <path d="M42 136 Q58 144 74 136 Q92 144 110 136 Q128 144 146 136 Q162 144 178 136" stroke="#4A6FA5" stroke-width="2.5" fill="none"/>
+
+            <rect x="62" y="76" width="96" height="38" rx="10" fill="#FADCE0" stroke="#3D2C2E" stroke-width="2.5"/>
+            <path d="M62 86 Q72 98 82 86 Q92 99 102 86 Q110 96 118 86 Q128 99 138 86 Q148 98 158 86 L158 80 C158 77 155 76 152 76 L68 76 C65 76 62 77 62 80 Z" fill="#FFFFFF" stroke="#3D2C2E" stroke-width="2"/>
+            <circle cx="80" cy="73" r="6" fill="#E63946" stroke="#3D2C2E" stroke-width="1.5"/>
+            <circle cx="140" cy="73" r="6" fill="#E63946" stroke="#3D2C2E" stroke-width="1.5"/>
+
+            <rect x="104" y="44" width="12" height="32" rx="3" fill="#FFFDF9" stroke="#3D2C2E" stroke-width="2"/>
+            <path d="M104 52 L116 57 M104 62 L116 67" stroke="#FF758F" stroke-width="2.5"/>
+            <line x1="110" y1="44" x2="110" y2="38" stroke="#3D2C2E" stroke-width="2" stroke-linecap="round"/>
+
+            <g id="cake-flame" class="candle-flame">
+              <path d="M110 14 C117 24, 118 33, 110 37 C102 33, 103 24, 110 14 Z" fill="#FF9F1C"/>
+              <path d="M110 21 C114 27, 114 32, 110 35 C106 32, 106 27, 110 21 Z" fill="#FFF3B0"/>
+            </g>
+
+            <g id="cake-smoke" class="hidden">
+              <circle cx="110" cy="30" r="5" fill="#CBD5E1"/>
+              <circle cx="116" cy="21" r="7" fill="#E2E8F0"/>
+              <circle cx="104" cy="14" r="6" fill="#CBD5E1"/>
+            </g>
+          </svg>
+        </button>
+
+        <div id="cake-wish-box" class="px-3.5 py-2.5 rounded-2xl text-[11px] sm:text-xs font-medium max-w-xl border leading-relaxed overflow-y-auto max-h-[145px] thin-scroll"
+             style="background-color: var(--card-sub); border-color: var(--border-color); color: var(--text-main);">
+          Tutup mata dulu, terus berdoa. Adek juga punya banyak doa buat Papip, lho. Semoga semua hal baik yang Papip doakan pelan-pelan jadi kenyataan. Semoga Papip selalu sehat, selalu punya alasan untuk tersenyum, dan selalu dikelilingi orang-orang yang sayang sama Papip. <strong style="color: var(--accent);">Dan semoga kerjaannya nggak banyak-banyak, yang banyak duitnya aja. Aamiin paling kenceng!</strong>
+        </div>
+
+        <div class="mt-2 flex items-center gap-3">
+          <button id="blow-btn-cta" type="button" onclick="window.app && window.app.blowCandle()"
+                  class="interactive-btn px-4 py-1.5 rounded-full text-xs font-bold text-white shadow-sm hover:scale-105 transition"
+                  style="background-color: var(--accent);">
+            Tiup Lilin 🎂
+          </button>
+          <button id="relight-btn" type="button" onclick="window.app && window.app.relightCandle()"
+                  class="interactive-btn hidden text-xs font-bold underline" style="color: var(--primary-dark);">
+            Nyalakan lilin lagi 🕯️
+          </button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 4: 03 DEAR MY PAPIP (WAX-SEALED ENVELOPE -> SCROLLABLE LETTER)
+           ==================================================================== -->
+      <section id="slide-4" class="slide-panel flex-col items-center justify-center">
+        <div id="envelope-closed-view" class="flex flex-col items-center justify-center text-center">
+          <span class="text-xs font-bold uppercase tracking-widest mb-1" style="color: var(--accent);">
+            03 Dear My Papip 💌
+          </span>
+          <h2 class="font-serif-editorial italic text-3xl sm:text-4xl font-bold mb-1" style="color: var(--primary-dark);">
+            A Letter For Mas Keenan
+          </h2>
+          <p class="text-xs mb-4" style="color: var(--text-muted);">
+            Surat panjang dari Adek buat ulang tahun Papip ke-34 ✨
+          </p>
+
+          <button id="open-letter-envelope-btn" type="button" onclick="window.app && window.app.openEnvelope()"
+                  class="interactive-btn group relative w-64 sm:w-72 h-44 rounded-2xl shadow-xl transition-transform duration-300 hover:scale-105 active:scale-95"
+                  style="background-color: var(--primary);">
+            <svg class="w-full h-full rounded-2xl" viewBox="0 0 280 170" fill="none">
+              <rect width="280" height="170" rx="16" fill="currentColor" style="color: var(--primary);"/>
+              <path d="M0 170 L140 84 L280 170 Z" fill="rgba(0,0,0,0.14)"/>
+              <path d="M0 0 L118 88 L0 170 Z" fill="rgba(255,255,255,0.07)"/>
+              <path d="M280 0 L162 88 L280 170 Z" fill="rgba(255,255,255,0.07)"/>
+              <path d="M0 0 L140 98 L280 0 Z" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.3)" stroke-width="1.5"/>
+              <g class="transition-transform duration-300 group-hover:scale-110" style="transform-origin: 140px 92px;">
+                <circle cx="140" cy="92" r="24" fill="#9B2226" stroke="#6E1417" stroke-width="2.5"/>
+                <circle cx="140" cy="92" r="18" fill="none" stroke="#F4A2A8" stroke-width="1.2" stroke-dasharray="3 2"/>
+                <path d="M140 101 C140 101 130 94 130 88 C130 84.5 133 82 136 82 C138 82 139.5 83.2 140 84.5 C140.5 83.2 142 82 144 82 C147 82 150 84.5 150 88 C150 94 140 101 140 101 Z" fill="#FADCE0"/>
+              </g>
+            </svg>
+            <span class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-white text-xs font-bold px-4 py-1 rounded-full shadow-sm whitespace-nowrap"
+                  style="color: var(--primary-dark);">
+              TAP TO OPEN 💌
+            </span>
+          </button>
+        </div>
+
+        <div id="envelope-opened-view" class="hidden w-full h-full flex-col sm:flex-row items-center justify-center gap-3 sm:gap-5">
+          <div class="shrink-0 relative hidden sm:block">
+            <div class="washi-strip -top-2.5 left-1/2 -translate-x-1/2 -rotate-3"></div>
+            <div class="polaroid-mini w-40 md:w-44 -rotate-2 rounded-lg">
+              <div class="aspect-square w-full overflow-hidden bg-slate-100 rounded-xs">
+                <img id="letter-photo-img" src="" alt="Papip & Adek" class="w-full h-full object-cover" />
+              </div>
+              <p class="font-handwriting text-lg text-center mt-1 text-slate-700">My favorite old man ♡</p>
+            </div>
+          </div>
+
+          <div class="flex-1 min-h-0 h-full max-h-full w-full lined-note rounded-2xl p-3.5 sm:p-5 border-2 flex flex-col justify-between overflow-y-auto thin-scroll"
+               style="border-color: var(--border-color);">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5 sticky top-0 bg-[#FFFDF8]/95 py-1 z-10 border-b border-slate-200/70">
+                <span class="font-handwriting text-lg sm:text-xl font-bold" style="color: var(--accent);">
+                  03 Dear My Papip — Mas Keenan
+                </span>
+                <button id="close-letter-envelope-btn" type="button" onclick="window.app && window.app.closeEnvelope()"
+                        class="interactive-btn shrink-0 text-[11px] font-bold px-2.5 py-0.5 rounded-full border"
+                        style="background: var(--card-sub); border-color: var(--border-color); color: var(--primary);">
+                  Tutup Amplop
+                </button>
+              </div>
+              <p id="letter-text-display" class="text-xs sm:text-[13px] font-medium whitespace-pre-line text-slate-700 leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 5: 04 FROM A TWEET TO US & NOVEMBER 2026 CALENDAR
+           ==================================================================== -->
+      <section id="slide-5" class="slide-panel flex-col justify-center">
+        <div class="flex-1 min-h-0 grid grid-cols-12 gap-3 sm:gap-4 items-center">
+          <div class="col-span-5 h-full flex flex-col justify-between gap-2">
+            <div class="bg-white p-1.5 pb-2 rounded-xl border shadow-sm w-full" style="border-color: var(--border-color);">
+              <div class="grid grid-cols-3 gap-1">
+                <div class="aspect-square bg-slate-100 overflow-hidden rounded-xs">
+                  <img id="strip-photo-0" src="" alt="Strip 1" class="w-full h-full object-cover" />
+                </div>
+                <div class="aspect-square bg-slate-100 overflow-hidden rounded-xs">
+                  <img id="strip-photo-1" src="" alt="Strip 2" class="w-full h-full object-cover" />
+                </div>
+                <div class="aspect-square bg-slate-100 overflow-hidden rounded-xs">
+                  <img id="strip-photo-2" src="" alt="Strip 3" class="w-full h-full object-cover" />
+                </div>
+              </div>
+              <p class="font-handwriting text-xs sm:text-sm font-bold text-center mt-1" style="color: var(--primary-dark);">
+                Papip &amp; Adek ♡
+              </p>
+            </div>
+
+            <div class="flex-1 min-h-0 rounded-2xl p-2 sm:p-2.5 border bg-white shadow-xs flex flex-col justify-center" style="border-color: var(--border-color);">
+              <div class="flex items-center justify-between mb-1">
+                <span id="cal-month-label" class="font-serif-editorial italic text-sm sm:text-base font-bold" style="color: var(--primary-dark);">
+                  November 2026
+                </span>
+                <span class="px-2 py-0.5 rounded-full text-[9px] font-bold" style="background: var(--accent-soft); color: var(--accent);">
+                  🎂 34th!
+                </span>
+              </div>
+              <div class="grid grid-cols-7 text-center text-[8px] sm:text-[9px] font-bold mb-0.5" style="color: var(--text-muted);">
+                <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+              </div>
+              <div id="cal-grid" class="grid grid-cols-7 text-center text-[9px] sm:text-[11px] font-semibold"></div>
+            </div>
+          </div>
+
+          <div class="col-span-7 h-full min-h-0 flex flex-col justify-between gap-2">
+            <div class="flex-1 min-h-0 rounded-2xl p-3 sm:p-4 border-2 bg-white shadow-sm flex flex-col justify-between overflow-y-auto thin-scroll relative"
+                 style="border-color: var(--border-color);">
+              <div>
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold" style="background: var(--card-sub); color: var(--primary-dark);">
+                    𝕏 Reply → Us
+                  </span>
+                  <span class="text-[10px] font-bold" style="color: var(--accent);">@papip &amp; @adek</span>
+                </div>
+
+                <h2 class="font-serif-editorial italic text-xl sm:text-2xl font-bold leading-tight mb-1.5" style="color: var(--primary-dark);">
+                  04 From a Tweet to Us
+                </h2>
+
+                <p class="font-serif-editorial italic text-xs sm:text-sm font-bold mb-1.5" style="color: var(--accent);">
+                  “Who would have thought that replying to one tweet could lead me to you?”
+                </p>
+
+                <p id="tweet-story-display" class="text-[11px] sm:text-xs font-medium text-slate-700 leading-relaxed mb-1.5">
+                  Awalnya cuma sebuah balasan kecil di X. Nggak ada yang tahu kalau percakapan sederhana itu akan jadi awal dari cerita yang sekarang begitu berarti buat Adek. Dari ngobrol, saling mengenal, sampai akhirnya punya panggilan sendiri: Papip dan Adek.
+                </p>
+
+                <p class="font-handwriting text-base sm:text-lg font-bold leading-tight" style="color: var(--primary-dark);">
+                  And if I could go back to that moment, I think I would reply to your tweet all over again. ♡
+                </p>
+              </div>
+            </div>
+
+            <div class="shrink-0 grid grid-cols-2 gap-2">
+              <div class="polaroid-mini -rotate-1 rounded-lg flex items-center gap-2 !p-1.5">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 bg-slate-100 overflow-hidden rounded-xs">
+                  <img id="snap-photo-0" src="" alt="Snap 1" class="w-full h-full object-cover" />
+                </div>
+                <p id="snap-cap-0" class="font-handwriting text-sm sm:text-base text-slate-700 leading-tight truncate">From a tweet on X 𝕏</p>
+              </div>
+              <div class="polaroid-mini rotate-1 rounded-lg flex items-center gap-2 !p-1.5">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 bg-slate-100 overflow-hidden rounded-xs">
+                  <img id="snap-photo-1" src="" alt="Snap 2" class="w-full h-full object-cover" />
+                </div>
+                <p id="snap-cap-1" class="font-handwriting text-sm sm:text-base text-slate-700 leading-tight truncate">Papip &amp; Adek 🤍</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 6: 05 TEN REASONS WHY I LOVE YOU (SPIRAL NOTEBOOK)
+           ==================================================================== -->
+      <section id="slide-6" class="slide-panel flex-col items-center justify-center">
+        <div class="text-center mb-1.5">
+          <span class="text-[10px] font-bold uppercase tracking-widest" style="color: var(--accent);">
+            Tap each heart to stamp ♥
+          </span>
+          <h2 class="font-serif-editorial italic text-2xl sm:text-3xl font-bold leading-none" style="color: var(--primary-dark);">
+            05 Ten Reasons Why I Love You
+          </h2>
+        </div>
+
+        <div class="relative w-full max-w-xl flex-1 min-h-0 flex">
+          <div class="w-5 sm:w-6 shrink-0 flex flex-col justify-evenly py-3 z-10 -mr-2.5 deco-nonblocking">
+            <span class="h-2 w-5 rounded-full bg-slate-400 border border-slate-600 block"></span>
+            <span class="h-2 w-5 rounded-full bg-slate-400 border border-slate-600 block"></span>
+            <span class="h-2 w-5 rounded-full bg-slate-400 border border-slate-600 block"></span>
+            <span class="h-2 w-5 rounded-full bg-slate-400 border border-slate-600 block"></span>
+            <span class="h-2 w-5 rounded-full bg-slate-400 border border-slate-600 block"></span>
+            <span class="h-2 w-5 rounded-full bg-slate-400 border border-slate-600 block"></span>
+            <span class="h-2 w-5 rounded-full bg-slate-400 border border-slate-600 block"></span>
+          </div>
+
+          <div class="flex-1 min-h-0 lined-note rounded-2xl border-2 p-3 sm:p-4 pl-6 sm:pl-7 overflow-y-auto thin-scroll shadow-inner flex flex-col justify-between"
+               style="border-color: var(--border-color);">
+            <ul id="reasons-list-ul" class="space-y-1"></ul>
+            <p class="font-handwriting text-lg sm:text-xl font-bold text-center mt-2 pt-1.5 border-t border-slate-200/80" style="color: var(--accent);">
+              And a thousand more reasons I haven't found the words for. ♡
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 7: 06 A VERY IMPORTANT QUESTION (YELLOW CHICK QUIZ)
+           ==================================================================== -->
+      <section id="slide-7" class="slide-panel flex-col items-center justify-center text-center">
+        <span id="chick-badge" class="px-3 py-0.5 rounded-full text-[11px] font-bold mb-1"
+              style="background-color: var(--accent-soft); color: var(--accent);">
+          🐥 06 A Very Important Question
+        </span>
+
+        <h2 id="chick-heading" class="font-serif-editorial italic text-xl sm:text-3xl font-bold max-w-lg leading-tight"
+            style="color: var(--primary-dark);">
+          Papip, mau nggak terus-terusan direpotin Adek?
+        </h2>
+
+        <p id="chick-subtext" class="text-[11px] sm:text-xs font-medium mt-1 mb-1.5 max-w-md leading-relaxed" style="color: var(--text-muted);">
+          Paket langganannya termasuk cerita random tanpa batas, pertanyaan mendadak, marah-marah kecil, pelukan virtual, dan Adek yang kadang grrrr.<br/>
+          <strong style="color: var(--accent);">Jawaban yang disarankan: “Iya, ayo.” — No refunds, Papip. Hehehe.</strong>
+        </p>
+
+        <div class="my-1 flex items-center justify-center deco-nonblocking">
+          <svg id="chick-neutral" class="w-32 h-28 sm:w-36 sm:h-32 animate-float" viewBox="0 0 160 145" fill="none">
+            <path d="M64 124 L60 134 M64 124 L66 134 M96 124 L94 134 M96 124 L100 134" stroke="#F48C06" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M80 26 C52 26 38 52 38 84 C38 112 56 126 80 126 C104 126 122 112 122 84 C122 52 108 26 80 26 Z" fill="#FFE169" stroke="#3D2C2E" stroke-width="2.5"/>
+            <path d="M76 26 C73 16 82 14 81 25 C85 17 92 20 86 27" stroke="#3D2C2E" stroke-width="2.2" stroke-linecap="round" fill="#FFE169"/>
+            <path d="M40 76 C28 80 30 96 42 94" fill="#FFD13B" stroke="#3D2C2E" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M120 76 C132 80 130 96 118 94" fill="#FFD13B" stroke="#3D2C2E" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="66" cy="64" r="4" fill="#3D2C2E"/>
+            <circle cx="94" cy="64" r="4" fill="#3D2C2E"/>
+            <ellipse cx="56" cy="72" rx="6" ry="3.5" fill="#FF9AA2" opacity="0.8"/>
+            <ellipse cx="104" cy="72" rx="6" ry="3.5" fill="#FF9AA2" opacity="0.8"/>
+            <ellipse cx="80" cy="72" rx="6.5" ry="4.5" fill="#FF9F1C" stroke="#3D2C2E" stroke-width="2"/>
+          </svg>
+
+          <svg id="chick-pout" class="hidden w-32 h-28 sm:w-36 sm:h-32" viewBox="0 0 160 145" fill="none">
+            <path d="M64 124 L60 134 M64 124 L66 134 M96 124 L94 134 M96 124 L100 134" stroke="#F48C06" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M80 28 C52 28 38 54 38 86 C38 112 56 126 80 126 C104 126 122 112 122 86 C122 54 108 28 80 28 Z" fill="#FFE169" stroke="#3D2C2E" stroke-width="2.5"/>
+            <line x1="58" y1="54" x2="72" y2="60" stroke="#3D2C2E" stroke-width="2.8" stroke-linecap="round"/>
+            <line x1="102" y1="54" x2="88" y2="60" stroke="#3D2C2E" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="66" cy="66" r="4.5" fill="#3D2C2E"/>
+            <circle cx="94" cy="66" r="4.5" fill="#3D2C2E"/>
+            <path d="M62 71 Q58 82 62 88" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M98 71 Q102 82 98 88" stroke="#60A5FA" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <path d="M73 76 Q80 71 87 76 Q80 81 73 76 Z" fill="#FF9F1C" stroke="#3D2C2E" stroke-width="2"/>
+            <path d="M52 84 Q74 92 78 84" stroke="#3D2C2E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <path d="M108 84 Q86 92 82 84" stroke="#3D2C2E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          </svg>
+
+          <svg id="chick-hug" class="hidden w-44 h-32 sm:w-52 sm:h-36 animate-float" viewBox="0 0 220 155" fill="none">
+            <path d="M110 22 C106 15 96 17 96 25 C96 32 110 40 110 40 C110 40 124 32 124 25 C124 17 114 15 110 22 Z" fill="#FF4D6D"/>
+            <path d="M62 34 C59 29 52 31 52 36 C52 41 62 47 62 47 C62 47 72 41 72 36 C72 31 65 29 62 34 Z" fill="#FF8FA3"/>
+            <path d="M158 34 C155 29 148 31 148 36 C148 41 158 47 158 47 C158 47 168 41 168 36 C168 31 161 29 158 34 Z" fill="#FF8FA3"/>
+            <path d="M78 46 C54 46 42 68 42 96 C42 120 58 134 78 134 C98 134 112 120 112 96 C112 68 100 46 78 46 Z" fill="#FFE169" stroke="#3D2C2E" stroke-width="2.5"/>
+            <path d="M66 76 Q71 71 76 76" stroke="#3D2C2E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="62" cy="83" rx="5.5" ry="3" fill="#FF9AA2"/>
+            <ellipse cx="86" cy="82" rx="5.5" ry="4" fill="#FF9F1C" stroke="#3D2C2E" stroke-width="2"/>
+            <path d="M142 46 C120 46 108 68 108 96 C108 120 122 134 142 134 C162 134 178 120 178 96 C178 68 166 46 142 46 Z" fill="#FFF099" stroke="#3D2C2E" stroke-width="2.5"/>
+            <path d="M144 76 Q149 71 154 76" stroke="#3D2C2E" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+            <ellipse cx="158" cy="83" rx="5.5" ry="3" fill="#FF9AA2"/>
+            <ellipse cx="134" cy="82" rx="5.5" ry="4" fill="#FF9F1C" stroke="#3D2C2E" stroke-width="2"/>
+            <path d="M94 94 Q112 104 126 92" fill="#FFD13B" stroke="#3D2C2E" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+
+        <div id="chick-choice-btns" class="flex items-center justify-center gap-3 mt-1.5">
+          <button id="chick-yes-btn" type="button" onclick="window.app && window.app.answerChickYes()"
+                  class="interactive-btn px-6 py-2 rounded-full font-bold text-xs sm:text-sm text-white shadow-md hover:scale-105 transition"
+                  style="background-color: var(--primary);">
+            Iya, ayo. 💖
+          </button>
+          <button id="chick-no-btn" type="button" onclick="window.app && window.app.answerChickNo()"
+                  class="interactive-btn px-5 py-2 rounded-full font-bold text-xs sm:text-sm border-2 bg-white hover:bg-gray-50 transition"
+                  style="border-color: var(--border-color); color: var(--text-muted);">
+            Enggak ah 🙈
+          </button>
+        </div>
+
+        <button id="chick-tryagain-btn" type="button" onclick="window.app && window.app.resetChickQuiz()"
+                class="interactive-btn hidden mt-1.5 px-5 py-2 rounded-full font-bold text-xs sm:text-sm text-white shadow-md hover:scale-105 transition"
+                style="background-color: var(--accent);">
+          Nope?? Excuse me?? Salah pencet tuh, coba lagi! 🐥
+        </button>
+      </section>
+
+      <!-- ====================================================================
+           SLIDE 8: 07 UNTIL YOUR NEXT BIRTHDAY (CLOSING MESSAGE)
+           ==================================================================== -->
+      <section id="slide-8" class="slide-panel flex-col items-center justify-center text-center">
+        <span class="px-3 py-0.5 rounded-full text-[11px] font-bold mb-1"
+              style="background-color: var(--accent-soft); color: var(--accent);">
+          🎂 07 Until Your Next Birthday
+        </span>
+
+        <h2 class="font-serif-editorial italic text-2xl sm:text-3xl font-bold mb-1.5" style="color: var(--primary-dark);">
+          07 Until Your Next Birthday
+        </h2>
+
+        <div class="w-full max-w-xl rounded-2xl p-3.5 sm:p-4 border-2 text-left overflow-y-auto max-h-[260px] sm:max-h-[280px] thin-scroll mb-2.5"
+             style="background-color: var(--card-sub); border-color: var(--border-color);">
+          <p class="text-[11px] sm:text-xs font-medium text-slate-700 leading-relaxed space-y-2">
+            <span class="block mb-1.5">If I could give you one thing for your birthday, I would give you the ability to see yourself through my eyes. Maybe then you'd understand why your existence means so much to me.</span>
+            <span class="block mb-1.5">Here's to more birthdays, more silly conversations, more little adventures, more laughter, and more versions of us growing together.</span>
+            <span class="block mb-1.5">Semoga kita baik-baik terus, ya, Papip. Semoga kita nggak gampang capek satu sama lain, bahkan kalau Adek lagi grrrr atau Papip lagi sibuk dan kudet.</span>
+            <span class="block font-bold" style="color: var(--primary-dark);">Happy birthday, Mas Keenan. Of all the things life could have given me, I'm glad it gave me the chance to know you. In this lifetime, I'm happy it's you.</span>
+          </p>
+          <p class="font-handwriting text-xl sm:text-2xl font-bold text-right mt-1.5" style="color: var(--accent);">
+            Love, Adek. ♥
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <span class="text-[11px] font-bold" style="color: var(--text-muted);">
+            For Papip, with love • 30.11.2026
+          </span>
+          <button id="take-me-back-btn" type="button" onclick="window.app && window.app.goToSlide(1)"
+                  class="interactive-btn px-5 py-1.5 rounded-full font-bold text-xs text-white shadow-md hover:scale-105 active:scale-95 transition"
+                  style="background-color: var(--primary); box-shadow: 0 3px 0 var(--primary-dark);">
+            Ulangi dari Awal ↺
+          </button>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ======================================================================
+         BOTTOM SLIDE NAVIGATION BAR
+         ====================================================================== -->
+    <footer id="bottom-nav-bar" class="hidden shrink-0 px-4 sm:px-6 py-2.5 border-t-2 flex items-center justify-between gap-2 relative z-20"
+            style="background-color: var(--card-sub); border-color: var(--border-color);">
+      <button id="prev-slide-btn" type="button" onclick="window.app && window.app.prevSlide()"
+              class="interactive-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold border-2 transition disabled:opacity-35 disabled:pointer-events-none"
+              style="background-color: var(--card-bg); border-color: var(--border-color); color: var(--primary-dark);">
+        « Back
+      </button>
+
+      <div id="slide-dots" class="flex items-center gap-1.5"></div>
+
+      <button id="next-slide-btn" type="button" onclick="window.app && window.app.nextSlide()"
+              class="interactive-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold text-white transition disabled:opacity-35 disabled:pointer-events-none"
+              style="background-color: var(--primary);">
+        Next »
+      </button>
+    </footer>
+
+  </main>
+
+  <!-- Subtle Footer with Secret Triple-Click Heart -->
+  <div class="shrink-0 mt-1.5 text-[11px] font-semibold opacity-80 flex items-center gap-1 relative z-20" style="color: var(--text-muted);">
+    <span>For Papip, with love</span>
+    <button id="secret-heart-btn" type="button" onclick="window.app && window.app.handleSecretHeartTap()"
+            class="interactive-btn px-1 text-rose-500 hover:scale-125 transition-transform" aria-label="Heart">❤️</button>
+    <span>• 30.11.2026</span>
+  </div>
+
+  <!-- Floating Edit & Foto Button -->
+  <button id="floating-edit-btn" type="button" onclick="window.app && window.app.openEditor()"
+          class="interactive-btn fixed bottom-3.5 right-3.5 z-30 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold text-white shadow-lg hover:scale-105 transition flex items-center gap-1.5"
+          style="background-color: var(--accent);">
+    <span>✏️</span>
+    <span>Edit & Foto</span>
+  </button>
+
+  <!-- ========================================================================
+       EDIT & FOTO MODAL OVERLAY
+       ======================================================================== -->
+  <div id="editor-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-5 bg-black/50 backdrop-blur-xs">
+    <div class="w-full max-w-lg max-h-[88dvh] bg-white rounded-3xl border-2 shadow-2xl flex flex-col overflow-hidden"
+         style="border-color: var(--border-color);">
+      <div class="px-5 py-3.5 border-b flex items-center justify-between" style="background-color: var(--card-sub);">
+        <div>
+          <h3 class="font-serif-editorial italic text-xl font-bold" style="color: var(--primary-dark);">Edit & Custom Foto ✨</h3>
+          <p class="text-[11px]" style="color: var(--text-muted);">Perubahan langsung tersimpan otomatis</p>
+        </div>
+        <button id="close-editor-btn" type="button" onclick="window.app && window.app.closeEditor()"
+                class="interactive-btn w-8 h-8 rounded-full bg-white border font-bold text-gray-700 hover:bg-rose-50">✕</button>
+      </div>
+
+      <div class="grid grid-cols-3 border-b text-xs font-bold bg-gray-50">
+        <button type="button" data-tab="panel-general" onclick="window.app && window.app.switchEditorTab('panel-general', this)"
+                class="interactive-btn modal-tab-btn py-2.5 border-b-2 border-[var(--primary)] bg-white text-[var(--primary-dark)]">🎨 Tema & Nama</button>
+        <button type="button" data-tab="panel-content" onclick="window.app && window.app.switchEditorTab('panel-content', this)"
+                class="interactive-btn modal-tab-btn py-2.5 border-b-2 border-transparent text-gray-500">💌 Surat & Lagu</button>
+        <button type="button" data-tab="panel-photos" onclick="window.app && window.app.switchEditorTab('panel-photos', this)"
+                class="interactive-btn modal-tab-btn py-2.5 border-b-2 border-transparent text-gray-500">📸 Upload Foto</button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs sm:text-sm thin-scroll">
+        <!-- TAB 1: TEMA & NAMA -->
+        <div id="panel-general" class="modal-tab-panel space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold uppercase text-gray-500 mb-1.5">Pilih Tema Warna</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-theme-choice="sky" onclick="window.app && window.app.setTheme('sky')"
+                      class="interactive-btn theme-btn p-2 rounded-xl border-2 border-[var(--primary)] bg-[#F0F5FD] text-center">
+                <span class="w-5 h-5 rounded-full mx-auto mb-1 block bg-[#4A6FA5] border border-white"></span>
+                <span class="text-[11px] font-bold text-gray-800 block">Sky Gingham</span>
+              </button>
+              <button type="button" data-theme-choice="matcha" onclick="window.app && window.app.setTheme('matcha')"
+                      class="interactive-btn theme-btn p-2 rounded-xl border-2 border-gray-200 bg-[#F4F9F2] text-center">
+                <span class="w-5 h-5 rounded-full mx-auto mb-1 block bg-[#66885A] border border-white"></span>
+                <span class="text-[11px] font-bold text-gray-800 block">Sweet Matcha</span>
+              </button>
+              <button type="button" data-theme-choice="maroon" onclick="window.app && window.app.setTheme('maroon')"
+                      class="interactive-btn theme-btn p-2 rounded-xl border-2 border-gray-200 bg-[#F5E8DC] text-center">
+                <span class="w-5 h-5 rounded-full mx-auto mb-1 block bg-[#8B2635] border border-white"></span>
+                <span class="text-[11px] font-bold text-gray-800 block">Vintage Maroon</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-gray-600 mb-1">Panggilan Cover</label>
+              <input id="inp-bf-name" type="text" class="w-full px-3 py-2 rounded-xl border" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 mb-1">Nama Pengirim</label>
+              <input id="inp-sender-name" type="text" class="w-full px-3 py-2 rounded-xl border" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">Tanggal Ulang Tahun</label>
+            <input id="inp-bday-date" type="date" class="w-full px-3 py-2 rounded-xl border" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">Subjudul Halaman Awal</label>
+            <input id="inp-subtitle" type="text" class="w-full px-3 py-2 rounded-xl border" />
+          </div>
+        </div>
+
+        <!-- TAB 2: SURAT & LAGU -->
+        <div id="panel-content" class="modal-tab-panel hidden space-y-3">
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-xs font-bold text-gray-600 mb-1">Judul Lagu</label>
+              <input id="inp-song-title" type="text" class="w-full px-3 py-1.5 rounded-xl border" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-gray-600 mb-1">Penyanyi</label>
+              <input id="inp-song-artist" type="text" class="w-full px-3 py-1.5 rounded-xl border" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">Lirik Lagu (Bahasa Asli)</label>
+            <input id="inp-song-lyric" type="text" class="w-full px-3 py-1.5 rounded-xl border" />
+          </div>
+
+          <!-- YouTube URL + Direct MP3 Upload -->
+          <div class="p-3 rounded-2xl border space-y-2.5" style="background-color: var(--card-sub); border-color: var(--border-color);">
+            <div class="flex items-center justify-between">
+              <label class="block text-xs font-bold" style="color: var(--primary-dark);">🎬 Opsi 1: Link Lagu YouTube</label>
+              <button type="button" onclick="window.app && window.app.testYoutubeSong()"
+                      class="interactive-btn px-3 py-1 rounded-full text-[11px] font-bold text-white shadow-xs hover:opacity-90"
+                      style="background-color: var(--accent);">
+                Tes Lagu ▶
+              </button>
+            </div>
+            <input id="inp-yt-url" type="text" placeholder="https://www.youtube.com/watch?v=... atau youtu.be/..."
+                   class="w-full px-3 py-1.5 rounded-xl border bg-white text-xs" />
+            <div class="flex items-center justify-between gap-2">
+              <label for="inp-yt-start" class="text-[11px] font-bold text-gray-600">Mulai dari detik ke- (misal 45 untuk reff):</label>
+              <input id="inp-yt-start" type="number" min="0" step="1" value="0"
+                     class="w-20 px-2.5 py-1 rounded-xl border bg-white text-xs text-center font-bold" />
+            </div>
+            <p class="text-[10px] text-gray-500 leading-snug">
+              Catatan: Beberapa video musik resmi memblokir pemutaran di website luar (Error 150). Jika terblokir, gunakan video lirik/audio YouTube lain atau upload file MP3 di bawah!
+            </p>
+
+            <div class="border-t pt-2" style="border-color: var(--border-color);">
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs font-bold" style="color: var(--primary-dark);">🎧 Opsi 2: Upload File Audio (.mp3 / .m4a)</label>
+                <button id="clear-mp3-btn" type="button" onclick="window.app && window.app.clearCustomAudio()"
+                        class="interactive-btn hidden text-[10px] font-bold text-rose-600 underline">
+                  Hapus Audio
+                </button>
+              </div>
+              <input id="inp-mp3-file" type="file" accept="audio/*" class="block w-full text-xs text-gray-600" />
+              <p id="mp3-status-label" class="text-[10px] text-gray-500 mt-1">
+                100% anti-blokir &amp; tetap jalan bahkan saat offline!
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">Isi Surat Cinta (Slide 4)</label>
+            <textarea id="inp-letter-body" rows="4" class="w-full px-3 py-2 rounded-xl border text-xs leading-relaxed"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-gray-600 mb-1">10 Reasons Why I Love You (1 baris = 1 alasan)</label>
+            <textarea id="inp-reasons" rows="5" class="w-full px-3 py-2 rounded-xl border text-xs leading-relaxed"></textarea>
+          </div>
+        </div>
+
+        <!-- TAB 3: UPLOAD FOTO -->
+        <div id="panel-photos" class="modal-tab-panel hidden space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">1. Foto Polaroid Surat (Slide 4)</label>
+            <input type="file" accept="image/*" data-photo-slot="letter" class="photo-file-inp block w-full text-xs" />
+          </div>
+
+          <div class="border-t pt-2.5">
+            <label class="block text-xs font-bold text-gray-700 mb-1.5">2. Photobooth Strip 3 Foto (Slide 5 Kiri)</label>
+            <div class="space-y-1.5">
+              <input type="file" accept="image/*" data-photo-slot="strip0" class="photo-file-inp block w-full text-xs" />
+              <input type="file" accept="image/*" data-photo-slot="strip1" class="photo-file-inp block w-full text-xs" />
+              <input type="file" accept="image/*" data-photo-slot="strip2" class="photo-file-inp block w-full text-xs" />
+            </div>
+          </div>
+
+          <div class="border-t pt-2.5 space-y-2">
+            <label class="block text-xs font-bold text-gray-700">3. 2 Polaroid Kenangan (Slide 5 Kanan)</label>
+            <div class="p-2 rounded-xl bg-gray-50 border space-y-1">
+              <input type="file" accept="image/*" data-photo-slot="snap0" class="photo-file-inp block w-full text-xs" />
+              <input id="inp-snap-cap-0" type="text" class="w-full px-2 py-1 text-xs rounded border" />
+            </div>
+            <div class="p-2 rounded-xl bg-gray-50 border space-y-1">
+              <input type="file" accept="image/*" data-photo-slot="snap1" class="photo-file-inp block w-full text-xs" />
+              <input id="inp-snap-cap-1" type="text" class="w-full px-2 py-1 text-xs rounded border" />
+            </div>
+          </div>
+
+          <button id="reset-all-btn" type="button" onclick="window.app && window.app.resetAll()"
+                  class="interactive-btn w-full py-2 rounded-xl border text-xs font-bold text-gray-600 hover:bg-gray-100">
+            ↺ Reset ke Pengaturan Awal
+          </button>
+        </div>
+      </div>
+
+      <!-- Modal Footer: Export Standalone HTML -->
+      <div class="p-4 border-t bg-gray-50">
+        <button id="export-html-btn" type="button" onclick="window.app && window.app.exportStandaloneHtml()"
+                class="interactive-btn w-full py-2.5 px-4 rounded-2xl font-bold text-xs sm:text-sm text-white shadow-md hover:opacity-95 transition flex items-center justify-center gap-2"
+                style="background-color: var(--accent);">
+          <span>🎁</span>
+          <span>Download Siap Kirim (.html)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Properly-sized YouTube Player Shell (220x124px minimum so YouTube IFrame API never blocks playback) -->
+  <div id="yt-player-shell" class="yt-dock-offscreen">
+    <div id="yt-player-mount" class="w-full h-full"></div>
+  </div>
+
+  <!-- Optional Local MP3/M4A Audio Element -->
+  <audio id="local-audio-player" loop preload="auto"></audio>
+
+  <!-- Embedded Export Config Script -->
+  <script id="embedded-config-script">
+    window.__BIRTHDAY_EXPORT_DATA__ = null;
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+
+      try {
+        const STORAGE_KEY = 'cute_bf_bday_slides_v4';
+        const TOTAL_SLIDES = 8;
+        let currentSlide = 1;
+
+        /* --------------------------------------------------------------------
+           1. DEFAULT SVG PLACEHOLDER ILLUSTRATIONS
+           -------------------------------------------------------------------- */
+        function makeCuteSvgPlaceholder(bgHex, accentHex, emoji, label) {
+          const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="320" viewBox="0 0 400 320">' +
+            '<rect width="400" height="320" fill="' + bgHex + '"/>' +
+            '<circle cx="200" cy="135" r="76" fill="#FFFFFF" opacity="0.78"/>' +
+            '<text x="200" y="156" font-size="64" text-anchor="middle">' + emoji + '</text>' +
+            '<text x="200" y="255" font-family="sans-serif" font-weight="700" font-size="20" fill="' + accentHex + '" text-anchor="middle">' + label + '</text>' +
+            '</svg>';
+          return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+        }
+
+        const DEFAULT_PHOTOS = {
+          letter: makeCuteSvgPlaceholder('#DCE8F8', '#2E4A75', '💑', 'Papip & Adek ♡'),
+          strip0: makeCuteSvgPlaceholder('#FADCE0', '#8B2635', '𝕏💬', 'From a Tweet'),
+          strip1: makeCuteSvgPlaceholder('#F0F5FD', '#4A6FA5', '🫶✨', 'Papip & Adek'),
+          strip2: makeCuteSvgPlaceholder('#FFF3B0', '#9C6615', '🎂34', '30 Nov 2026'),
+          snap0: makeCuteSvgPlaceholder('#FCE4EC', '#AD1457', '𝕏💌', 'From a tweet on X'),
+          snap1: makeCuteSvgPlaceholder('#E8F5E9', '#2E7D32', '🤍✨', 'Papip & Adek')
+        };
+
+        const DEFAULT_STATE = {
+          isExported: false,
+          theme: 'sky',
+          bfName: 'PAPIP!',
+          senderName: 'Adek',
+          bdayDate: '2026-11-30',
+          subtitle:
+            '34 years of being alive, and somehow, I got lucky enough to be part of your story. A little birthday gift, made with so much love (and a little bit of drama), by Adek. For my favorite old man, my favorite person, and my Papip.',
+          songTitle: 'Dua Ribu Satu Kali',
+          songArtist: 'Adrian Khalif',
+          songLyric: 'Dua ribu satu kali, ku jatuh cinta lagi...',
+          youtubeUrl: '',
+          youtubeStart: 0,
+          customAudioData: '',
+          customAudioName: '',
+          letterBody:
+            'To my favorite old man, Papip.\nHappy 34th birthday, Mas Keenan!\n\nHihihi, Papip makin tua aja yaaa. Tapi nggak apa-apa, walaupun Papip makin tua, makin kudet, dan kadang suka asbun, Adek tetap sayang kok. Walaupun kadang pengen Adek cubit juga.\n\nPapip, thank you for being born. Adek nggak tahu persis bagaimana kehidupan Papip selama 34 tahun ini. Ada banyak hal yang Papip lalui sebelum kita saling mengenal, ada banyak cerita yang mungkin belum sempat Papip ceritakan ke Adek. Tapi Adek bersukur karena dari sekian banyak manusia di dunia, dari sekian banyak tweet yang bisa Adek balas, ternyata salah satunya membawa Adek ke Papip. Lucu ya? Awalnya cuma dari sebuah tweet yang kayaknya ngajak ngobrol. Terus sekarang malah jadi seseorang yang Adek sayang banget.\n\nAdek suka bagaimana Papip selalu mau mendengarkan cerita Adek, bahkan cerita-cerita random yang mungkin nggak penting-penting amat. Adek suka waktu Papip nanya, "Adek gimana? Adek happy nggak?" Adek juga suka waktu Adek ngajak sesuatu, terus Papip jawab, "Iya, ayo." Walaupun kadang Papip suka lupa karena sibuk banget. Sibuknya udah kayak Prabowo, ya Allah. Terus kalau Papip nggak ngerti sesuatu, Papip bakal nanya, "Adek, ini gimana? Adek, ini maksudnya apa?" Kadang Adek gemas, kadang juga pengen ketawa. Papip memang kudet kesayangan Adek.\n\nTapi Adek tahu Papip juga punya banyak tanggung jawab, banyak hal yang dipikirkan, dan mungkin ada hari-hari ketika Papip sendiri capek. Makanya, di ulang tahun Papip ini, Adek nggak cuma mau minta Papip lebih sayang sama Adek. Adek juga mau Papip lebih sayang sama diri Papip sendiri. Jangan kebanyakan begadang. Jangan lupa istirahat. Jangan terlalu keras sama diri sendiri. Adek mau Papip sehat, happy, dan punya banyak waktu buat menikmati hidup. Kerjaannya jangan banyak-banyak, yang banyak duitnya aja, Papip. WKWKWK.\n\nAnd about us... Adek tahu Adek kadang nyebelin. Kadang marah-marah, kadang grrrr, kadang pengen dimengerti terus. Papip juga kadang bikin Adek kesel karena suka cuek atau lupa. Tapi semoga kita nggak pernah capek untuk saling memahami. Semoga kalau nanti ada hari yang nggak menyenangkan, kita tetap mau ngobrol. Tetap mau mendengarkan. Tetap mau memperbaiki apa yang perlu diperbaiki. Adek nggak minta hubungan yang selalu sempurna. Adek cuma berharap kita bisa terus menemukan alasan untuk memilih satu sama lain, bahkan di hari-hari yang nggak mudah.\n\nI hope life treats you gently, Papip. I hope you get everything you\'ve been working so hard for. I hope you never forget how loved you are. And I hope, in all the birthdays that are yet to come, Adek still gets to be one of the people who celebrates you.\n\nHappy birthday, my Papip. I love you, even when you\'re being an annoying, clueless old man.\nWith all my love, Adek.',
+          reasons: [
+            'Karena Papip selalu mau mendengarkan cerita Adek.',
+            'Karena Papip sering memastikan Adek baik-baik aja dan happy.',
+            'Karena jawaban “iya, ayo” dari Papip bikin Adek merasa ditemani.',
+            'Karena asbun Papip kadang ngeselin, tapi juga bikin Adek ketawa.',
+            'Karena Papip yang kudet dan suka tanya-tanya itu gemas banget.',
+            'Karena Adek bisa jadi diri sendiri, termasuk versi yang suka grrrr.',
+            'Karena di tengah kesibukan Papip, Adek tetap menghargai setiap waktu yang kita punya.',
+            'Karena kita masih mau belajar memahami satu sama lain.',
+            'Karena Adek ingin melihat Papip bahagia, bukan cuma sebagai pasangan Adek, tapi sebagai diri Papip sendiri.',
+            'Karena dari semua orang yang bisa Adek temui, Adek senang ternyata yang Adek kenal adalah Papip.'
+          ],
+          snapCaps: ['From a tweet on X 𝕏', 'Papip & Adek 🤍'],
+          photos: { ...DEFAULT_PHOTOS }
+        };
+
+        /* --------------------------------------------------------------------
+           2. STATE PERSISTENCE (EXPORTED DATA + LOCALSTORAGE)
+           -------------------------------------------------------------------- */
+        function loadState() {
+          if (window.__BIRTHDAY_EXPORT_DATA__ && typeof window.__BIRTHDAY_EXPORT_DATA__ === 'object') {
+            return {
+              ...DEFAULT_STATE,
+              ...window.__BIRTHDAY_EXPORT_DATA__,
+              photos: {
+                ...DEFAULT_PHOTOS,
+                ...(window.__BIRTHDAY_EXPORT_DATA__.photos || {})
+              }
+            };
+          }
+          try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (raw) {
+              const parsed = JSON.parse(raw);
+              return {
+                ...DEFAULT_STATE,
+                ...parsed,
+                photos: {
+                  ...DEFAULT_PHOTOS,
+                  ...(parsed.photos || {})
+                }
+              };
+            }
+          } catch (e) {}
+          return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        }
+
+        function saveState() {
+          if (state.isExported) return;
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (e) {}
+        }
+
+        let state = loadState();
+
+        /* --------------------------------------------------------------------
+           3. AUDIO ENGINE: CUSTOM MP3 -> YOUTUBE IFRAME API -> MUSIC BOX
+           -------------------------------------------------------------------- */
+        let audioCtx = null;
+        let isMusicPlaying = false;
+        let musicLoopTimer = null;
+
+        let ytApiReady = false;
+        let ytPlayer = null;
+        let ytPlayerReady = false;
+        let loadedYtVideoId = '';
+        let pendingYtAutoPlay = false;
+        let ytEmbedError = false;
+
+        function extractYouTubeId(url) {
+          if (!url || typeof url !== 'string') return '';
+          const trimmed = url.trim();
+          if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+          const match = trimmed.match(
+            /(?:youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|v\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+          );
+          return match ? match[1] : '';
+        }
+
+        /* Position the YouTube player shell visibly inside Slide 2 when active,
+           or keep it docked off-screen (never display:none!) on other slides so audio keeps playing */
+        function syncYouTubeDockPosition() {
+          const shell = document.getElementById('yt-player-shell');
+          const inlineSlot = document.getElementById('yt-inline-slot');
+          if (!shell || !inlineSlot) return;
+
+          const vid = extractYouTubeId(state.youtubeUrl);
+          if (!vid || state.customAudioData) {
+            inlineSlot.classList.add('hidden');
+            shell.classList.remove('yt-dock-inline');
+            shell.classList.add('yt-dock-offscreen');
+            if (shell.parentNode !== document.body) {
+              document.body.appendChild(shell);
+            }
+            return;
+          }
+
+          if (currentSlide === 2) {
+            inlineSlot.classList.remove('hidden');
+            shell.classList.remove('yt-dock-offscreen');
+            shell.classList.add('yt-dock-inline');
+            if (shell.parentNode !== inlineSlot) {
+              inlineSlot.appendChild(shell);
+            }
+          } else {
+            inlineSlot.classList.add('hidden');
+            shell.classList.remove('yt-dock-inline');
+            shell.classList.add('yt-dock-offscreen');
+            if (shell.parentNode !== document.body) {
+              document.body.appendChild(shell);
+            }
+          }
+        }
+
+        function loadYouTubeApiScript() {
+          try {
+            if (window.YT && window.YT.Player) {
+              ytApiReady = true;
+              return;
+            }
+            if (!document.getElementById('yt-iframe-api-script')) {
+              const tag = document.createElement('script');
+              tag.id = 'yt-iframe-api-script';
+              tag.src = 'https://www.youtube.com/iframe_api';
+              tag.async = true;
+              document.head.appendChild(tag);
+            }
+          } catch (e) {}
+        }
+
+        function initYouTubePlayer(videoId, autoPlay) {
+          if (!videoId) return;
+          ytEmbedError = false;
+          pendingYtAutoPlay = Boolean(autoPlay);
+          syncYouTubeDockPosition();
+
+          if (!ytApiReady || !window.YT || !window.YT.Player) {
+            loadYouTubeApiScript();
+            return;
+          }
+
+          const startSec = Math.max(0, parseInt(state.youtubeStart, 10) || 0);
+
+          try {
+            if (ytPlayer && ytPlayerReady) {
+              if (loadedYtVideoId !== videoId) {
+                loadedYtVideoId = videoId;
+                if (pendingYtAutoPlay) {
+                  ytPlayer.loadVideoById({ videoId: videoId, startSeconds: startSec });
+                  ytPlayer.unMute();
+                  ytPlayer.setVolume(100);
+                  ytPlayer.playVideo();
+                } else {
+                  ytPlayer.cueVideoById({ videoId: videoId, startSeconds: startSec });
+                }
+              } else if (pendingYtAutoPlay) {
+                ytPlayer.unMute();
+                ytPlayer.setVolume(100);
+                ytPlayer.playVideo();
+              }
+              pendingYtAutoPlay = false;
+              return;
+            }
+
+            if (ytPlayer) return;
+
+            loadedYtVideoId = videoId;
+            ytPlayer = new window.YT.Player('yt-player-mount', {
+              height: '100%',
+              width: '100%',
+              videoId: videoId,
+              playerVars: {
+                autoplay: pendingYtAutoPlay ? 1 : 0,
+                controls: 1,
+                modestbranding: 1,
+                playsinline: 1,
+                rel: 0,
+                start: startSec,
+                origin:
+                  window.location.origin && window.location.origin !== 'null'
+                    ? window.location.origin
+                    : undefined
+              },
+              events: {
+                onReady: function (event) {
+                  ytPlayerReady = true;
+                  if (pendingYtAutoPlay) {
+                    pendingYtAutoPlay = false;
+                    try {
+                      event.target.unMute();
+                      event.target.setVolume(100);
+                      event.target.playVideo();
+                    } catch (e) {}
+                  }
+                  updateMusicVisuals();
+                },
+                onStateChange: function (event) {
+                  if (!window.YT || !window.YT.PlayerState) return;
+                  if (event.data === window.YT.PlayerState.PLAYING) {
+                    ytEmbedError = false;
+                    stopMusicBoxOnly();
+                    isMusicPlaying = true;
+                    updateMusicVisuals();
+                  } else if (
+                    event.data === window.YT.PlayerState.PAUSED ||
+                    event.data === window.YT.PlayerState.ENDED
+                  ) {
+                    isMusicPlaying = false;
+                    updateMusicVisuals();
+                  }
+                },
+                onError: function (event) {
+                  ytEmbedError = true;
+                  updateMusicVisuals();
+                  const code = event && event.data;
+                  if (code === 101 || code === 150) {
+                    showToast('Video YT ini diblokir pemiliknya (Error 150). Coba link video lirik lain atau upload MP3!', '⚠️');
+                  } else {
+                    showToast('Link YouTube gagal dimuat, beralih ke Music Box...', '🎹');
+                  }
+                  if (isMusicPlaying || pendingYtAutoPlay) {
+                    pendingYtAutoPlay = false;
+                    startMusicBoxFallback();
+                  }
+                }
+              }
+            });
+          } catch (e) {
+            if (pendingYtAutoPlay) {
+              pendingYtAutoPlay = false;
+              startMusicBoxFallback();
+            }
+          }
+        }
+
+        window.onYouTubeIframeAPIReady = function () {
+          ytApiReady = true;
+          const vid = extractYouTubeId(state.youtubeUrl);
+          if (vid && !state.customAudioData) {
+            initYouTubePlayer(vid, pendingYtAutoPlay);
+          }
+        };
+
+        function ensureAudioContext() {
+          try {
+            if (!audioCtx) {
+              const Ctx = window.AudioContext || window.webkitAudioContext;
+              if (Ctx) audioCtx = new Ctx();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+              audioCtx.resume().catch(function () {});
+            }
+          } catch (e) {
+            audioCtx = null;
+          }
+          return audioCtx;
+        }
+
+        function playSfx(type) {
+          const ctx = ensureAudioContext();
+          if (!ctx) return;
+          try {
+            const now = ctx.currentTime;
+            const freqs =
+              type === 'win'
+                ? [523.25, 659.25, 783.99, 1046.5]
+                : type === 'sad'
+                ? [392.0, 349.23, 311.13]
+                : [587.33, 880.0];
+
+            freqs.forEach(function (freq, idx) {
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+              gain.gain.setValueAtTime(0.001, now + idx * 0.08);
+              gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.08 + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.08 + 0.42);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now + idx * 0.08);
+              osc.stop(now + idx * 0.08 + 0.45);
+            });
+          } catch (e) {}
+        }
+
+        const MELODY_NOTES = [
+          { f: 329.63, d: 340 }, { f: 392.00, d: 340 }, { f: 493.88, d: 520 }, { f: 440.00, d: 340 }, { f: 392.00, d: 680 },
+          { f: 329.63, d: 340 }, { f: 392.00, d: 340 }, { f: 523.25, d: 520 }, { f: 493.88, d: 340 }, { f: 440.00, d: 680 },
+          { f: 293.66, d: 340 }, { f: 392.00, d: 340 }, { f: 493.88, d: 520 }, { f: 440.00, d: 340 }, { f: 392.00, d: 520 },
+          { f: 369.99, d: 340 }, { f: 392.00, d: 340 }, { f: 440.00, d: 680 }, { f: 392.00, d: 900 }
+        ];
+
+        function updateMusicVisuals() {
+          const vinyl = document.getElementById('vinyl-svg');
+          const arm = document.getElementById('tonearm-svg');
+          const topBtn = document.getElementById('sound-toggle-btn');
+          const pillIcon = document.getElementById('vinyl-play-icon');
+          const pillLabel = document.getElementById('vinyl-play-label');
+          const ytStatus = document.getElementById('yt-status-pill');
+
+          const hasMp3 = Boolean(state.customAudioData);
+          const vid = extractYouTubeId(state.youtubeUrl);
+
+          if (isMusicPlaying) {
+            if (vinyl) vinyl.classList.add('vinyl-spinning');
+            if (arm) arm.style.transform = 'rotate(6deg)';
+            if (topBtn) topBtn.textContent = '🔊';
+            if (pillIcon) pillIcon.textContent = '⏸';
+            if (pillLabel) {
+              pillLabel.textContent = hasMp3
+                ? 'Pause Song'
+                : vid && !ytEmbedError
+                ? 'Pause YouTube'
+                : 'Pause Music Box';
+            }
+          } else {
+            if (vinyl) vinyl.classList.remove('vinyl-spinning');
+            if (arm) arm.style.transform = 'rotate(-18deg)';
+            if (topBtn) topBtn.textContent = '🔇';
+            if (pillIcon) pillIcon.textContent = '▶';
+            if (pillLabel) {
+              pillLabel.textContent = hasMp3
+                ? 'Play Song'
+                : vid && !ytEmbedError
+                ? 'Play YouTube'
+                : 'Play Music Box';
+            }
+          }
+
+          if (ytStatus) {
+            if (hasMp3) {
+              ytStatus.textContent = isMusicPlaying
+                ? '🎧 Memutar lagu pilihanmu ♪'
+                : '🎧 Lagu MP3 siap diputar';
+              ytStatus.style.color = 'var(--accent)';
+            } else if (vid && ytEmbedError) {
+              ytStatus.textContent = '⚠️ Video YT diblokir pemilik (ganti link / upload MP3)';
+              ytStatus.style.color = '#DC2626';
+            } else if (vid) {
+              ytStatus.textContent = isMusicPlaying
+                ? '🎵 Memutar dari YouTube ♪'
+                : '🎬 Lagu YouTube siap (atau tap video di atas)';
+              ytStatus.style.color = 'var(--accent)';
+            } else {
+              ytStatus.textContent = '🎹 Music Box (Tempel link YouTube / MP3 di Edit & Foto)';
+              ytStatus.style.color = 'var(--text-muted)';
+            }
+          }
+        }
+
+        function stopMusicBoxOnly() {
+          if (musicLoopTimer) {
+            clearTimeout(musicLoopTimer);
+            musicLoopTimer = null;
+          }
+        }
+
+        function startMusicBoxFallback() {
+          stopMusicBoxOnly();
+          const ctx = ensureAudioContext();
+          isMusicPlaying = true;
+          updateMusicVisuals();
+          if (!ctx) return;
+
+          let step = 0;
+          function scheduleNext() {
+            if (!isMusicPlaying) return;
+            const note = MELODY_NOTES[step % MELODY_NOTES.length];
+            try {
+              const now = ctx.currentTime;
+              const osc = ctx.createOscillator();
+              const gain = ctx.createGain();
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(note.f, now);
+              gain.gain.setValueAtTime(0.001, now);
+              gain.gain.exponentialRampToValueAtTime(0.08, now + 0.03);
+              gain.gain.exponentialRampToValueAtTime(0.0001, now + note.d / 1000);
+              osc.connect(gain);
+              gain.connect(ctx.destination);
+              osc.start(now);
+              osc.stop(now + note.d / 1000 + 0.04);
+            } catch (e) {}
+            step++;
+            musicLoopTimer = setTimeout(scheduleNext, note.d + 70);
+          }
+          scheduleNext();
+        }
+
+        function startMusic() {
+          const audioEl = document.getElementById('local-audio-player');
+
+          // Priority 1: Uploaded MP3/M4A file
+          if (state.customAudioData && audioEl) {
+            stopMusicBoxOnly();
+            if (ytPlayer && ytPlayerReady && typeof ytPlayer.pauseVideo === 'function') {
+              try { ytPlayer.pauseVideo(); } catch (e) {}
+            }
+            if (audioEl.src !== state.customAudioData) {
+              audioEl.src = state.customAudioData;
+            }
+            const startSec = Math.max(0, parseInt(state.youtubeStart, 10) || 0);
+            if (audioEl.currentTime < 1 && startSec > 0) {
+              try { audioEl.currentTime = startSec; } catch (e) {}
+            }
+            audioEl.play().then(function () {
+              isMusicPlaying = true;
+              updateMusicVisuals();
+            }).catch(function () {
+              startMusicBoxFallback();
+            });
+            return;
+          }
+
+          // Priority 2: YouTube IFrame Player
+          const vid = extractYouTubeId(state.youtubeUrl);
+          if (vid && !ytEmbedError) {
+            stopMusicBoxOnly();
+            isMusicPlaying = true;
+            updateMusicVisuals();
+            if (ytPlayer && ytPlayerReady) {
+              try {
+                const startSec = Math.max(0, parseInt(state.youtubeStart, 10) || 0);
+                if (loadedYtVideoId !== vid) {
+                  loadedYtVideoId = vid;
+                  ytPlayer.loadVideoById({ videoId: vid, startSeconds: startSec });
+                }
+                ytPlayer.unMute();
+                ytPlayer.setVolume(100);
+                ytPlayer.playVideo();
+              } catch (e) {
+                startMusicBoxFallback();
+              }
+            } else {
+              initYouTubePlayer(vid, true);
+            }
+            return;
+          }
+
+          // Priority 3: Gentle Music Box
+          if (isMusicPlaying && musicLoopTimer) return;
+          startMusicBoxFallback();
+        }
+
+        function stopMusic() {
+          isMusicPlaying = false;
+          pendingYtAutoPlay = false;
+          stopMusicBoxOnly();
+
+          const audioEl = document.getElementById('local-audio-player');
+          if (audioEl && !audioEl.paused) {
+            try { audioEl.pause(); } catch (e) {}
+          }
+
+          if (ytPlayer && ytPlayerReady && typeof ytPlayer.pauseVideo === 'function') {
+            try { ytPlayer.pauseVideo(); } catch (e) {}
+          }
+          updateMusicVisuals();
+        }
+
+        /* --------------------------------------------------------------------
+           4. CONFETTI BURST ENGINE
+           -------------------------------------------------------------------- */
+        const confettiCanvas = document.getElementById('confetti-canvas');
+        const confettiCtx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
+        let particles = [];
+        let confettiFrame = null;
+
+        function resizeConfetti() {
+          if (!confettiCanvas) return;
+          confettiCanvas.width = window.innerWidth;
+          confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeConfetti);
+        resizeConfetti();
+
+        function burstConfetti() {
+          if (!confettiCtx) return;
+          const colors = ['#FF6B8B', '#4A6FA5', '#FBBF24', '#66885A', '#FADCE0', '#8B2635'];
+          for (let i = 0; i < 80; i++) {
+            particles.push({
+              x: window.innerWidth * (0.2 + Math.random() * 0.6),
+              y: window.innerHeight * 0.45,
+              vx: (Math.random() - 0.5) * 14,
+              vy: -Math.random() * 13 - 4,
+              size: Math.random() * 7 + 4,
+              color: colors[Math.floor(Math.random() * colors.length)],
+              rot: Math.random() * 360,
+              vRot: (Math.random() - 0.5) * 12,
+              alpha: 1
+            });
+          }
+          if (!confettiFrame) animateConfetti();
+        }
+
+        function animateConfetti() {
+          if (!confettiCtx) return;
+          confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+          particles.forEach(function (p) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.35;
+            p.rot += p.vRot;
+            p.alpha -= 0.013;
+
+            confettiCtx.save();
+            confettiCtx.globalAlpha = Math.max(0, p.alpha);
+            confettiCtx.translate(p.x, p.y);
+            confettiCtx.rotate((p.rot * Math.PI) / 180);
+            confettiCtx.fillStyle = p.color;
+            confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+            confettiCtx.restore();
+          });
+          particles = particles.filter(function (p) { return p.alpha > 0; });
+          if (particles.length > 0) {
+            confettiFrame = requestAnimationFrame(animateConfetti);
+          } else {
+            confettiFrame = null;
+          }
+        }
+
+        /* --------------------------------------------------------------------
+           5. TOAST NOTIFICATION & UI RENDERING
+           -------------------------------------------------------------------- */
+        let toastTimer = null;
+        function showToast(msg, icon) {
+          const box = document.getElementById('toast-box');
+          const txt = document.getElementById('toast-text');
+          const ic = document.getElementById('toast-icon');
+          if (!box || !txt || !ic) return;
+          txt.textContent = msg;
+          ic.textContent = icon || '✨';
+          box.classList.remove('opacity-0', '-translate-y-3');
+          box.classList.add('opacity-100', 'translate-y-0');
+          clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            box.classList.add('opacity-0', '-translate-y-3');
+            box.classList.remove('opacity-100', 'translate-y-0');
+          }, 3000);
+        }
+
+        function setText(id, val) {
+          const el = document.getElementById(id);
+          if (el) el.textContent = val;
+        }
+
+        function setImg(id, src) {
+          const el = document.getElementById(id);
+          if (el) el.src = src;
+        }
+
+        function applyTheme(themeKey) {
+          state.theme = themeKey;
+          document.body.setAttribute('data-theme', themeKey);
+          document.querySelectorAll('.theme-btn').forEach(function (btn) {
+            if (btn.dataset.themeChoice === themeKey) {
+              btn.classList.add('border-[var(--primary)]', 'ring-2', 'ring-[var(--primary)]/30');
+              btn.classList.remove('border-gray-200');
+            } else {
+              btn.classList.remove('border-[var(--primary)]', 'ring-2', 'ring-[var(--primary)]/30');
+              btn.classList.add('border-gray-200');
+            }
+          });
+        }
+
+        function renderCalendar() {
+          const grid = document.getElementById('cal-grid');
+          const label = document.getElementById('cal-month-label');
+          if (!grid || !label) return;
+
+          const parts = (state.bdayDate || '2026-11-30').split('-').map(Number);
+          const year = parts[0] || 2026;
+          const monthIdx = (parts[1] || 11) - 1;
+          const targetDay = parts[2] || 30;
+
+          const months = [
+            'January', 'February', 'March', 'April', 'May', 'June',
+            'July', 'August', 'September', 'October', 'November', 'December'
+          ];
+          label.textContent = months[monthIdx] + ' ' + year;
+
+          const firstDay = new Date(year, monthIdx, 1).getDay();
+          const totalDays = new Date(year, monthIdx + 1, 0).getDate();
+
+          grid.innerHTML = '';
+          for (let i = 0; i < firstDay; i++) {
+            const blank = document.createElement('div');
+            blank.className = 'py-0.5';
+            grid.appendChild(blank);
+          }
+
+          for (let d = 1; d <= totalDays; d++) {
+            const cell = document.createElement('div');
+            cell.className = 'relative py-0.5 flex items-center justify-center';
+            if (d === targetDay) {
+              cell.innerHTML =
+                '<span class="relative z-10 font-bold" style="color: var(--accent);">' + d + '</span>' +
+                '<svg class="deco-nonblocking w-6 h-6 sm:w-7 sm:h-7 absolute inset-0 m-auto text-rose-500" viewBox="0 0 40 40" fill="none">' +
+                '<path d="M20 34 C12 27 5 21 5 14 C5 9 9 6 13.5 6 C16.5 6 18.8 7.6 20 9.8 C21.2 7.6 23.5 6 26.5 6 C31 6 35 9 35 14 C35 21 28 27 20 34 Z" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>' +
+                '</svg>';
+            } else {
+              cell.textContent = String(d);
+              cell.classList.add('text-slate-600');
+            }
+            grid.appendChild(cell);
+          }
+        }
+
+        function renderReasonsList() {
+          const ul = document.getElementById('reasons-list-ul');
+          if (!ul) return;
+          ul.innerHTML = '';
+          state.reasons.forEach(function (reason, idx) {
+            const li = document.createElement('li');
+            li.className = 'interactive-btn flex items-start gap-2 py-0.5 px-1.5 rounded-lg transition hover:bg-rose-50/60';
+            li.innerHTML =
+              '<span class="heart-stamp inline-block mt-0.5 text-sm transition-transform" style="color: var(--accent);">♥</span>' +
+              '<span class="text-xs sm:text-[13px] font-medium text-slate-700 leading-snug">' +
+              '<strong style="color: var(--primary-dark);">' + (idx + 1) + '.</strong> ' + escapeHtml(reason) +
+              '</span>';
+            li.addEventListener('click', function () {
+              playSfx('pop');
+              const stamp = li.querySelector('.heart-stamp');
+              if (stamp) stamp.classList.toggle('scale-150');
+              li.classList.toggle('bg-rose-50');
+            });
+            ul.appendChild(li);
+          });
+        }
+
+        function escapeHtml(text) {
+          return String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function syncAllUI() {
+          applyTheme(state.theme);
+
+          setText('cover-bf-name', state.bfName);
+          setText('cover-subtitle', state.subtitle);
+          setText('song-title-display', state.songTitle);
+          setText('song-artist-display', state.songArtist);
+          setText('song-lyric-display', '“' + state.songLyric + '”');
+          setText('letter-text-display', state.letterBody);
+
+          setImg('letter-photo-img', state.photos.letter || DEFAULT_PHOTOS.letter);
+          setImg('strip-photo-0', state.photos.strip0 || DEFAULT_PHOTOS.strip0);
+          setImg('strip-photo-1', state.photos.strip1 || DEFAULT_PHOTOS.strip1);
+          setImg('strip-photo-2', state.photos.strip2 || DEFAULT_PHOTOS.strip2);
+          setImg('snap-photo-0', state.photos.snap0 || DEFAULT_PHOTOS.snap0);
+          setImg('snap-photo-1', state.photos.snap1 || DEFAULT_PHOTOS.snap1);
+          setText('snap-cap-0', state.snapCaps[0] || '');
+          setText('snap-cap-1', state.snapCaps[1] || '');
+
+          renderCalendar();
+          renderReasonsList();
+          syncYouTubeDockPosition();
+          updateMusicVisuals();
+
+          const vid = extractYouTubeId(state.youtubeUrl);
+          if (vid && !state.customAudioData && !ytPlayer) {
+            initYouTubePlayer(vid, false);
+          }
+
+          const setVal = function (id, val) {
+            const el = document.getElementById(id);
+            if (el) el.value = val;
+          };
+          setVal('inp-bf-name', state.bfName);
+          setVal('inp-sender-name', state.senderName);
+          setVal('inp-bday-date', state.bdayDate);
+          setVal('inp-subtitle', state.subtitle);
+          setVal('inp-song-title', state.songTitle);
+          setVal('inp-song-artist', state.songArtist);
+          setVal('inp-song-lyric', state.songLyric);
+          setVal('inp-yt-url', state.youtubeUrl || '');
+          setVal('inp-yt-start', state.youtubeStart || 0);
+          setVal('inp-letter-body', state.letterBody);
+          setVal('inp-reasons', state.reasons.join('\n'));
+          setVal('inp-snap-cap-0', state.snapCaps[0] || '');
+          setVal('inp-snap-cap-1', state.snapCaps[1] || '');
+
+          const clearMp3Btn = document.getElementById('clear-mp3-btn');
+          const mp3Label = document.getElementById('mp3-status-label');
+          if (clearMp3Btn && mp3Label) {
+            if (state.customAudioData) {
+              clearMp3Btn.classList.remove('hidden');
+              mp3Label.textContent = 'Terpasang: ' + (state.customAudioName || 'Audio Custom');
+            } else {
+              clearMp3Btn.classList.add('hidden');
+              mp3Label.textContent = '100% anti-blokir & tetap jalan bahkan saat offline!';
+            }
+          }
+
+          const editBtn = document.getElementById('floating-edit-btn');
+          if (editBtn) {
+            if (state.isExported) editBtn.classList.add('hidden');
+            else editBtn.classList.remove('hidden');
+          }
+        }
+
+        /* --------------------------------------------------------------------
+           6. SLIDE NAVIGATION & DOTS
+           -------------------------------------------------------------------- */
+        function renderDots() {
+          const dotsWrap = document.getElementById('slide-dots');
+          if (!dotsWrap) return;
+          dotsWrap.innerHTML = '';
+          for (let i = 1; i <= TOTAL_SLIDES; i++) {
+            const dot = document.createElement('button');
+            dot.type = 'button';
+            dot.setAttribute('aria-label', 'Slide ' + i);
+            dot.className = 'interactive-btn h-2.5 rounded-full transition-all duration-200 ' +
+              (i === currentSlide ? 'w-6' : 'w-2.5 opacity-45 hover:opacity-80');
+            dot.style.backgroundColor = i === currentSlide ? 'var(--accent)' : 'var(--primary)';
+            dot.onclick = function () {
+              goToSlide(i);
+            };
+            dotsWrap.appendChild(dot);
+          }
+        }
+
+        function goToSlide(target, silent) {
+          if (target < 1) target = 1;
+          if (target > TOTAL_SLIDES) target = TOTAL_SLIDES;
+          currentSlide = target;
+
+          if (!silent) playSfx('pop');
+
+          for (let i = 1; i <= TOTAL_SLIDES; i++) {
+            const panel = document.getElementById('slide-' + i);
+            if (panel) {
+              if (i === currentSlide) panel.classList.add('slide-active');
+              else panel.classList.remove('slide-active');
+            }
+          }
+
+          const bottomNav = document.getElementById('bottom-nav-bar');
+          const prevBtn = document.getElementById('prev-slide-btn');
+          const nextBtn = document.getElementById('next-slide-btn');
+
+          if (bottomNav) {
+            if (currentSlide === 1) bottomNav.classList.add('hidden');
+            else bottomNav.classList.remove('hidden');
+          }
+          if (prevBtn) prevBtn.disabled = currentSlide <= 1;
+          if (nextBtn) nextBtn.disabled = currentSlide >= TOTAL_SLIDES;
+
+          syncYouTubeDockPosition();
+          renderDots();
+        }
+
+        /* --------------------------------------------------------------------
+           7. GLOBAL APP CONTROLLER (WINDOW.APP)
+           -------------------------------------------------------------------- */
+        let secretHeartTaps = 0;
+        let secretHeartTimer = null;
+
+        window.app = {
+          startSurprise: function () {
+            burstConfetti();
+            goToSlide(2, true);
+            startMusic();
+          },
+
+          goToSlide: function (n) {
+            goToSlide(n, false);
+          },
+
+          nextSlide: function () {
+            if (currentSlide < TOTAL_SLIDES) goToSlide(currentSlide + 1, false);
+          },
+
+          prevSlide: function () {
+            if (currentSlide > 1) goToSlide(currentSlide - 1, false);
+          },
+
+          toggleMusic: function () {
+            if (isMusicPlaying) stopMusic();
+            else startMusic();
+          },
+
+          blowCandle: function () {
+            const flame = document.getElementById('cake-flame');
+            if (!flame || flame.classList.contains('hidden')) return;
+            playSfx('win');
+            burstConfetti();
+            flame.classList.add('hidden');
+            const smoke = document.getElementById('cake-smoke');
+            if (smoke) {
+              smoke.classList.remove('hidden');
+              smoke.classList.add('smoke-puff');
+            }
+            const badge = document.getElementById('cake-badge');
+            if (badge) badge.textContent = '✨ Wish Granted, Papip!';
+            const blowBtn = document.getElementById('blow-btn-cta');
+            const relightBtn = document.getElementById('relight-btn');
+            if (blowBtn) blowBtn.classList.add('hidden');
+            if (relightBtn) relightBtn.classList.remove('hidden');
+          },
+
+          relightCandle: function () {
+            playSfx('pop');
+            const flame = document.getElementById('cake-flame');
+            const smoke = document.getElementById('cake-smoke');
+            if (flame) flame.classList.remove('hidden');
+            if (smoke) {
+              smoke.classList.add('hidden');
+              smoke.classList.remove('smoke-puff');
+            }
+            const badge = document.getElementById('cake-badge');
+            if (badge) badge.textContent = '🕯️ 01 Make a Wish, Papip!';
+            const blowBtn = document.getElementById('blow-btn-cta');
+            const relightBtn = document.getElementById('relight-btn');
+            if (blowBtn) blowBtn.classList.remove('hidden');
+            if (relightBtn) relightBtn.classList.add('hidden');
+          },
+
+          openEnvelope: function () {
+            playSfx('win');
+            burstConfetti();
+            const closedView = document.getElementById('envelope-closed-view');
+            const openedView = document.getElementById('envelope-opened-view');
+            if (closedView) closedView.classList.add('hidden');
+            if (openedView) {
+              openedView.classList.remove('hidden');
+              openedView.classList.add('flex');
+            }
+          },
+
+          closeEnvelope: function () {
+            playSfx('pop');
+            const closedView = document.getElementById('envelope-closed-view');
+            const openedView = document.getElementById('envelope-opened-view');
+            if (openedView) {
+              openedView.classList.add('hidden');
+              openedView.classList.remove('flex');
+            }
+            if (closedView) closedView.classList.remove('hidden');
+          },
+
+          answerChickNo: function () {
+            playSfx('sad');
+            const n = document.getElementById('chick-neutral');
+            const h = document.getElementById('chick-hug');
+            const p = document.getElementById('chick-pout');
+            const badge = document.getElementById('chick-badge');
+            const heading = document.getElementById('chick-heading');
+            const sub = document.getElementById('chick-subtext');
+            const choices = document.getElementById('chick-choice-btns');
+            const retry = document.getElementById('chick-tryagain-btn');
+
+            if (n) n.classList.add('hidden');
+            if (h) h.classList.add('hidden');
+            if (p) p.classList.remove('hidden');
+            if (badge) badge.textContent = '😤 Salah Pencet!';
+            if (heading) heading.textContent = 'Nope?? Excuse me?? Salah pencet tuh, coba lagi! 🐥';
+            if (sub) sub.textContent = 'Jawaban yang disarankan: “Iya, ayo.” — No refunds, Papip. Hehehe 🥺';
+            if (choices) choices.classList.add('hidden');
+            if (retry) retry.classList.remove('hidden');
+          },
+
+          answerChickYes: function () {
+            playSfx('win');
+            burstConfetti();
+            const n = document.getElementById('chick-neutral');
+            const p = document.getElementById('chick-pout');
+            const h = document.getElementById('chick-hug');
+            const badge = document.getElementById('chick-badge');
+            const heading = document.getElementById('chick-heading');
+            const sub = document.getElementById('chick-subtext');
+            const choices = document.getElementById('chick-choice-btns');
+            const retry = document.getElementById('chick-tryagain-btn');
+
+            if (n) n.classList.add('hidden');
+            if (p) p.classList.add('hidden');
+            if (h) h.classList.remove('hidden');
+            if (badge) badge.textContent = 'YAYYY!! 💞';
+            if (heading) heading.textContent = 'YAYYY! No refunds, Papip! 💖';
+            if (sub) sub.textContent = 'Paket cerita random tanpa batas, pelukan virtual, dan Adek yang kadang grrrr resmi aktif selamanya ✨';
+            if (choices) choices.classList.add('hidden');
+            if (retry) retry.classList.add('hidden');
+          },
+
+          resetChickQuiz: function () {
+            playSfx('pop');
+            const n = document.getElementById('chick-neutral');
+            const p = document.getElementById('chick-pout');
+            const h = document.getElementById('chick-hug');
+            const badge = document.getElementById('chick-badge');
+            const heading = document.getElementById('chick-heading');
+            const sub = document.getElementById('chick-subtext');
+            const choices = document.getElementById('chick-choice-btns');
+            const retry = document.getElementById('chick-tryagain-btn');
+
+            if (n) n.classList.remove('hidden');
+            if (p) p.classList.add('hidden');
+            if (h) h.classList.add('hidden');
+            if (badge) badge.textContent = '🐥 06 A Very Important Question';
+            if (heading) heading.textContent = 'Papip, mau nggak terus-terusan direpotin Adek?';
+            if (sub) {
+              sub.innerHTML =
+                'Paket langganannya termasuk cerita random tanpa batas, pertanyaan mendadak, marah-marah kecil, pelukan virtual, dan Adek yang kadang grrrr.<br/><strong style="color: var(--accent);">Jawaban yang disarankan: “Iya, ayo.” — No refunds, Papip. Hehehe.</strong>';
+            }
+            if (choices) choices.classList.remove('hidden');
+            if (retry) retry.classList.add('hidden');
+          },
+
+          openEditor: function () {
+            const modal = document.getElementById('editor-modal');
+            if (modal) {
+              modal.classList.remove('hidden');
+              modal.classList.add('flex');
+            }
+          },
+
+          closeEditor: function () {
+            const modal = document.getElementById('editor-modal');
+            if (modal) {
+              modal.classList.add('hidden');
+              modal.classList.remove('flex');
+            }
+          },
+
+          switchEditorTab: function (panelId, clickedBtn) {
+            document.querySelectorAll('.modal-tab-btn').forEach(function (b) {
+              b.classList.remove('border-[var(--primary)]', 'bg-white', 'text-[var(--primary-dark)]');
+              b.classList.add('border-transparent', 'text-gray-500');
+            });
+            if (clickedBtn) {
+              clickedBtn.classList.add('border-[var(--primary)]', 'bg-white', 'text-[var(--primary-dark)]');
+              clickedBtn.classList.remove('border-transparent', 'text-gray-500');
+            }
+            document.querySelectorAll('.modal-tab-panel').forEach(function (p) {
+              p.classList.add('hidden');
+            });
+            const targetPanel = document.getElementById(panelId);
+            if (targetPanel) targetPanel.classList.remove('hidden');
+          },
+
+          setTheme: function (themeKey) {
+            applyTheme(themeKey);
+            saveState();
+            playSfx('pop');
+          },
+
+          handleSecretHeartTap: function () {
+            secretHeartTaps++;
+            clearTimeout(secretHeartTimer);
+            secretHeartTimer = setTimeout(function () {
+              secretHeartTaps = 0;
+            }, 800);
+            if (secretHeartTaps >= 3) {
+              secretHeartTaps = 0;
+              state.isExported = false;
+              const editBtn = document.getElementById('floating-edit-btn');
+              if (editBtn) editBtn.classList.remove('hidden');
+              showToast('Mode Edit terbuka!', '🔓');
+            }
+          },
+
+          clearCustomAudio: function () {
+            stopMusic();
+            state.customAudioData = '';
+            state.customAudioName = '';
+            const audioEl = document.getElementById('local-audio-player');
+            if (audioEl) audioEl.removeAttribute('src');
+            saveState();
+            syncAllUI();
+            showToast('Audio custom dihapus', '🗑️');
+          },
+
+          resetAll: function () {
+            stopMusic();
+            loadedYtVideoId = '';
+            ytEmbedError = false;
+            state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+            saveState();
+            syncAllUI();
+            showToast('Berhasil di-reset ke awal!', '↺');
+          },
+
+          testYoutubeSong: function () {
+            const vid = extractYouTubeId(state.youtubeUrl);
+            if (!vid) {
+              showToast('Tempel link YouTube yang valid dulu ya!', '⚠️');
+              return;
+            }
+            ytEmbedError = false;
+            window.app.closeEditor();
+            goToSlide(2, true);
+            const startSec = Math.max(0, parseInt(state.youtubeStart, 10) || 0);
+            stopMusicBoxOnly();
+            isMusicPlaying = true;
+            updateMusicVisuals();
+            if (ytPlayer && ytPlayerReady) {
+              try {
+                loadedYtVideoId = vid;
+                ytPlayer.loadVideoById({ videoId: vid, startSeconds: startSec });
+                ytPlayer.unMute();
+                ytPlayer.setVolume(100);
+                ytPlayer.playVideo();
+              } catch (e) {}
+            } else {
+              initYouTubePlayer(vid, true);
+            }
+            showToast('Memutar lagu YouTube dari detik ke-' + startSec + '...', '🎵');
+          },
+
+          exportStandaloneHtml: function () {
+            const clone = document.documentElement.cloneNode(true);
+
+            for (let i = 1; i <= TOTAL_SLIDES; i++) {
+              const s = clone.querySelector('#slide-' + i);
+              if (s) {
+                if (i === 1) s.classList.add('slide-active');
+                else s.classList.remove('slide-active');
+              }
+            }
+            const bottomNav = clone.querySelector('#bottom-nav-bar');
+            if (bottomNav) bottomNav.classList.add('hidden');
+
+            const modal = clone.querySelector('#editor-modal');
+            if (modal) {
+              modal.classList.add('hidden');
+              modal.classList.remove('flex');
+            }
+            const editBtn = clone.querySelector('#floating-edit-btn');
+            if (editBtn) editBtn.classList.add('hidden');
+
+            // Ensure YouTube player shell starts cleanly in body of cloned HTML
+            const existingShell = clone.querySelector('#yt-player-shell');
+            if (existingShell && existingShell.parentNode) {
+              existingShell.parentNode.removeChild(existingShell);
+            }
+            const clonedBody = clone.querySelector('body');
+            if (clonedBody) {
+              const freshShell = document.createElement('div');
+              freshShell.id = 'yt-player-shell';
+              freshShell.className = 'yt-dock-offscreen';
+              freshShell.innerHTML = '<div id="yt-player-mount" class="w-full h-full"></div>';
+              clonedBody.appendChild(freshShell);
+            }
+
+            const dynScript = clone.querySelector('#yt-iframe-api-script');
+            if (dynScript && dynScript.parentNode) {
+              dynScript.parentNode.removeChild(dynScript);
+            }
+
+            const exportPayload = {
+              ...state,
+              isExported: true
+            };
+
+            const cfgScript = clone.querySelector('#embedded-config-script');
+            if (cfgScript) {
+              cfgScript.textContent = 'window.__BIRTHDAY_EXPORT_DATA__ = ' + JSON.stringify(exportPayload) + ';';
+            }
+
+            const htmlOutput = '<!DOCTYPE html>\n' + clone.outerHTML;
+            const blob = new Blob([htmlOutput], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+
+            const safeName = (state.bfName || 'papip').toLowerCase().replace(/[^a-z0-9]/g, '-');
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = 'happy-birthday-' + safeName + '.html';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+
+            playSfx('win');
+            showToast('File HTML siap kirim berhasil di-download!', '🎁');
+          }
+        };
+
+        /* --------------------------------------------------------------------
+           8. FORM INPUTS, MP3 UPLOAD & PHOTO UPLOAD LISTENERS
+           -------------------------------------------------------------------- */
+        function bindTextInput(id, key) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.addEventListener('input', function (e) {
+            state[key] = e.target.value;
+            saveState();
+            syncAllUI();
+          });
+        }
+
+        bindTextInput('inp-bf-name', 'bfName');
+        bindTextInput('inp-sender-name', 'senderName');
+        bindTextInput('inp-bday-date', 'bdayDate');
+        bindTextInput('inp-subtitle', 'subtitle');
+        bindTextInput('inp-song-title', 'songTitle');
+        bindTextInput('inp-song-artist', 'songArtist');
+        bindTextInput('inp-song-lyric', 'songLyric');
+        bindTextInput('inp-letter-body', 'letterBody');
+
+        const ytUrlInp = document.getElementById('inp-yt-url');
+        if (ytUrlInp) {
+          ytUrlInp.addEventListener('input', function (e) {
+            state.youtubeUrl = e.target.value.trim();
+            ytEmbedError = false;
+            saveState();
+            syncYouTubeDockPosition();
+            updateMusicVisuals();
+            const vid = extractYouTubeId(state.youtubeUrl);
+            if (vid && !state.customAudioData) {
+              initYouTubePlayer(vid, false);
+            }
+          });
+        }
+
+        const ytStartInp = document.getElementById('inp-yt-start');
+        if (ytStartInp) {
+          ytStartInp.addEventListener('input', function (e) {
+            state.youtubeStart = Math.max(0, parseInt(e.target.value, 10) || 0);
+            saveState();
+          });
+        }
+
+        const mp3FileInp = document.getElementById('inp-mp3-file');
+        if (mp3FileInp) {
+          mp3FileInp.addEventListener('change', function (e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (ev) {
+              state.customAudioData = ev.target.result;
+              state.customAudioName = file.name;
+              saveState();
+              syncAllUI();
+              showToast('Lagu MP3 berhasil terpasang!', '🎧');
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        const reasonsInp = document.getElementById('inp-reasons');
+        if (reasonsInp) {
+          reasonsInp.addEventListener('input', function (e) {
+            state.reasons = e.target.value
+              .split('\n')
+              .map(function (line) { return line.trim(); })
+              .filter(Boolean);
+            saveState();
+            renderReasonsList();
+          });
+        }
+
+        [0, 1].forEach(function (idx) {
+          const capInp = document.getElementById('inp-snap-cap-' + idx);
+          if (capInp) {
+            capInp.addEventListener('input', function (e) {
+              state.snapCaps[idx] = e.target.value;
+              saveState();
+              const capEl = document.getElementById('snap-cap-' + idx);
+              if (capEl) capEl.textContent = e.target.value;
+            });
+          }
+        });
+
+        function compressImageFile(file, callback) {
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            const img = new Image();
+            img.onload = function () {
+              const maxDim = 680;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxDim || h > maxDim) {
+                if (w > h) {
+                  h = Math.round((h * maxDim) / w);
+                  w = maxDim;
+                } else {
+                  w = Math.round((w * maxDim) / h);
+                  h = maxDim;
+                }
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              callback(canvas.toDataURL('image/jpeg', 0.8));
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+        }
+
+        document.querySelectorAll('.photo-file-inp').forEach(function (inp) {
+          inp.addEventListener('change', function (e) {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const slot = inp.dataset.photoSlot;
+            compressImageFile(file, function (base64) {
+              state.photos[slot] = base64;
+              saveState();
+              syncAllUI();
+              showToast('Foto berhasil dipasang!', '📸');
+            });
+          });
+        });
+
+        const editorModal = document.getElementById('editor-modal');
+        if (editorModal) {
+          editorModal.addEventListener('click', function (e) {
+            if (e.target === editorModal) {
+              window.app.closeEditor();
+            }
+          });
+        }
+
+        loadYouTubeApiScript();
+        syncAllUI();
+        goToSlide(1, true);
+      } catch (err) {
+        console.error('Initialization error:', err);
+      }
+    })();
+  </script>
+</body>
+</html>
