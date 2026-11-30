@@ -252,6 +252,15 @@
       background: var(--border-color);
       border-radius: 999px;
     }
+
+    /* Photo memories: compact, swipe-friendly and responsive */
+    .papip-memory-gallery { min-height: 0; }
+    .gallery-photo-frame { height: 100px; width: min(100%, 330px); border-radius: 14px; border: 3px solid #fff; overflow: hidden; background: var(--card-sub); box-shadow: 0 3px 13px rgba(30,40,65,.13); }
+    .gallery-photo-frame img { display:block; width:100%; height:100%; object-fit:cover; object-position:center 38%; }
+    .gallery-arrow { width:32px; height:32px; flex-shrink:0; border-radius:999px; border:1.5px solid var(--border-color); background:var(--card-bg); color:var(--primary-dark); font-size:25px; line-height:1; }
+    @media (max-height:700px) { .gallery-photo-frame { height:70px; } }
+    @media (max-width:380px) { .gallery-photo-frame { height:75px; } }
+    @media (prefers-reduced-motion:reduce) { .vinyl-spinning,.animate-float,.animate-bounce-soft { animation:none !important; } }
   </style>
 </head>
 
@@ -420,6 +429,20 @@
           </div>
         </div>
 
+
+        <!-- Photo memories use original files committed to this repository. -->
+        <div class="papip-memory-gallery mt-2 w-full max-w-xl" aria-label="Galeri kenangan Papip dan Adek">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="text-[11px] font-bold" style="color:var(--primary-dark)">📸 Little moments, big love</span>
+            <span id="gallery-counter" class="text-[10px]" style="color:var(--text-muted)">1 / 10</span>
+          </div>
+          <div class="flex items-center justify-center gap-2">
+            <button type="button" class="gallery-arrow interactive-btn" onclick="window.app && window.app.changeGallery(-1)" aria-label="Foto sebelumnya">‹</button>
+            <div class="gallery-photo-frame"><img id="gallery-main-photo" src="./BeautyPlus_20261011101055110_save.jpg" alt="Kenangan Papip dan Adek" loading="lazy" /></div>
+            <button type="button" class="gallery-arrow interactive-btn" onclick="window.app && window.app.changeGallery(1)" aria-label="Foto berikutnya">›</button>
+          </div>
+        </div>
+
         <!-- Song Story & Highlighted Original Indonesian Lyric (No English translation) -->
         <div class="w-full max-w-xl rounded-2xl px-3.5 py-2 border mb-2 overflow-y-auto max-h-[140px] thin-scroll"
              style="background-color: var(--card-sub); border-color: var(--border-color);">
@@ -440,7 +463,7 @@
           </button>
           <span id="yt-status-pill" class="px-3 py-1 rounded-full text-[11px] font-bold border"
                 style="background-color: var(--card-bg); border-color: var(--border-color); color: var(--text-muted);">
-            🎹 Music Box (Tempel link YouTube / MP3 di Edit &amp; Foto)
+            🎧 Lagu 2001x siap diputar
           </span>
         </div>
       </section>
@@ -1057,6 +1080,7 @@
         const STORAGE_KEY = 'cute_bf_bday_slides_v4';
         const TOTAL_SLIDES = 8;
         let currentSlide = 1;
+        let galleryIndex = 0;
 
         /* --------------------------------------------------------------------
            1. DEFAULT SVG PLACEHOLDER ILLUSTRATIONS
@@ -1071,14 +1095,28 @@
           return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
         }
 
+        // Real photos are already checked in next to index.html. Relative paths work on GitHub Pages.
         const DEFAULT_PHOTOS = {
-          letter: makeCuteSvgPlaceholder('#DCE8F8', '#2E4A75', '💑', 'Papip & Adek ♡'),
-          strip0: makeCuteSvgPlaceholder('#FADCE0', '#8B2635', '𝕏💬', 'From a Tweet'),
-          strip1: makeCuteSvgPlaceholder('#F0F5FD', '#4A6FA5', '🫶✨', 'Papip & Adek'),
-          strip2: makeCuteSvgPlaceholder('#FFF3B0', '#9C6615', '🎂34', '30 Nov 2026'),
-          snap0: makeCuteSvgPlaceholder('#FCE4EC', '#AD1457', '𝕏💌', 'From a tweet on X'),
-          snap1: makeCuteSvgPlaceholder('#E8F5E9', '#2E7D32', '🤍✨', 'Papip & Adek')
+          letter: "./BeautyPlus_20261011101055110_save.jpg",
+          strip0: "./BeautyPlus_20261013135200940_save.jpg",
+          strip1: "./BeautyPlus_20261031181536847_save.jpg",
+          strip2: "./BeautyPlus_20261114205835764_save.jpg",
+          snap0: "./retouch_2026101110002562.png",
+          snap1: "./retouch_2026102700135634.jpg"
         };
+        const GALLERY_PHOTOS = [
+          "./BeautyPlus_20261011101055110_save.jpg",
+          "./BeautyPlus_20261013135200940_save.jpg",
+          "./BeautyPlus_20261031181536847_save.jpg",
+          "./BeautyPlus_20261114205835764_save.jpg",
+          "./retouch_2026101110002562.png",
+          "./retouch_2026102700135634.jpg",
+          "./retouch_2026102700244277.jpg",
+          "./retouch_2026112416243615.jpg",
+          "./1_20261018_141833_0000.png",
+          "./Limited Edition For Keenan Only_20261018_134456_0000.png"
+        ];
+        const BUNDLED_AUDIO_URL = "./2001x - Adrian Khalif Acoustic Live Cover By Yurisana Septeasa Lagu Viral TikTok.mp3";
 
         const DEFAULT_STATE = {
           isExported: false,
@@ -1131,6 +1169,14 @@
             const raw = localStorage.getItem(STORAGE_KEY);
             if (raw) {
               const parsed = JSON.parse(raw);
+              // Migrate older visits: former SVG placeholders were saved as photo URLs.
+              if (parsed.photos && typeof parsed.photos === 'object') {
+                for (const slot of Object.keys(DEFAULT_PHOTOS)) {
+                  if (!parsed.photos[slot] || String(parsed.photos[slot]).startsWith('data:image/svg+xml')) {
+                    parsed.photos[slot] = DEFAULT_PHOTOS[slot];
+                  }
+                }
+              }
               return {
                 ...DEFAULT_STATE,
                 ...parsed,
@@ -1399,7 +1445,7 @@
           const pillLabel = document.getElementById('vinyl-play-label');
           const ytStatus = document.getElementById('yt-status-pill');
 
-          const hasMp3 = Boolean(state.customAudioData);
+          const hasMp3 = Boolean(state.customAudioData || BUNDLED_AUDIO_URL);
           const vid = extractYouTubeId(state.youtubeUrl);
 
           if (isMusicPlaying) {
@@ -1431,8 +1477,8 @@
           if (ytStatus) {
             if (hasMp3) {
               ytStatus.textContent = isMusicPlaying
-                ? '🎧 Memutar lagu pilihanmu ♪'
-                : '🎧 Lagu MP3 siap diputar';
+                ? '🎧 2001x sedang diputar ♪'
+                : '🎧 2001x siap diputar ♪';
               ytStatus.style.color = 'var(--accent)';
             } else if (vid && ytEmbedError) {
               ytStatus.textContent = '⚠️ Video YT diblokir pemilik (ganti link / upload MP3)';
@@ -1490,14 +1536,16 @@
         function startMusic() {
           const audioEl = document.getElementById('local-audio-player');
 
-          // Priority 1: Uploaded MP3/M4A file
-          if (state.customAudioData && audioEl) {
+          // Priority 1: Uploaded MP3/M4A, otherwise the bundled song in this repository.
+          if (audioEl) {
             stopMusicBoxOnly();
             if (ytPlayer && ytPlayerReady && typeof ytPlayer.pauseVideo === 'function') {
               try { ytPlayer.pauseVideo(); } catch (e) {}
             }
-            if (audioEl.src !== state.customAudioData) {
-              audioEl.src = state.customAudioData;
+            const requestedSource = state.customAudioData || BUNDLED_AUDIO_URL;
+            if (audioEl.getAttribute('src') !== requestedSource) {
+              audioEl.setAttribute('src', requestedSource);
+              audioEl.load();
             }
             const startSec = Math.max(0, parseInt(state.youtubeStart, 10) || 0);
             if (audioEl.currentTime < 1 && startSec > 0) {
@@ -1736,6 +1784,14 @@
             .replace(/"/g, '&quot;');
         }
 
+
+        function syncGallery() {
+          const img = document.getElementById('gallery-main-photo');
+          const counter = document.getElementById('gallery-counter');
+          if (img) img.src = GALLERY_PHOTOS[galleryIndex];
+          if (counter) counter.textContent = (galleryIndex + 1) + ' / ' + GALLERY_PHOTOS.length;
+        }
+
         function syncAllUI() {
           applyTheme(state.theme);
 
@@ -1791,7 +1847,7 @@
               mp3Label.textContent = 'Terpasang: ' + (state.customAudioName || 'Audio Custom');
             } else {
               clearMp3Btn.classList.add('hidden');
-              mp3Label.textContent = '100% anti-blokir & tetap jalan bahkan saat offline!';
+              mp3Label.textContent = 'Lagu bawaan 2001x sudah terpasang dari GitHub 🎵';
             }
           }
 
@@ -1876,6 +1932,12 @@
 
           prevSlide: function () {
             if (currentSlide > 1) goToSlide(currentSlide - 1, false);
+          },
+
+          changeGallery: function (direction) {
+            galleryIndex = (galleryIndex + direction + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length;
+            syncGallery();
+            playSfx('pop');
           },
 
           toggleMusic: function () {
@@ -2067,7 +2129,7 @@
             state.customAudioData = '';
             state.customAudioName = '';
             const audioEl = document.getElementById('local-audio-player');
-            if (audioEl) audioEl.removeAttribute('src');
+            if (audioEl) { audioEl.pause(); audioEl.removeAttribute('src'); audioEl.load(); }
             saveState();
             syncAllUI();
             showToast('Audio custom dihapus', '🗑️');
@@ -2306,6 +2368,17 @@
             });
           });
         });
+
+        // Swipe on the compact memory gallery on mobile devices.
+        const gallery = document.querySelector('.gallery-photo-frame');
+        if (gallery) {
+          let touchX = 0;
+          gallery.addEventListener('touchstart', e => { touchX = e.changedTouches[0].screenX; }, {passive:true});
+          gallery.addEventListener('touchend', e => {
+            const delta = e.changedTouches[0].screenX - touchX;
+            if (Math.abs(delta) > 35) window.app.changeGallery(delta < 0 ? 1 : -1);
+          }, {passive:true});
+        }
 
         const editorModal = document.getElementById('editor-modal');
         if (editorModal) {
