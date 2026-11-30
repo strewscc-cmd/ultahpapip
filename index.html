@@ -808,7 +808,7 @@
   </div>
 
   <!-- Optional Local MP3/M4A Audio Element -->
-  <audio id="local-audio-player" src="./2001x%20-%20Adrian%20Khalif%20Acoustic%20Live%20Cover%20By%20Yurisana%20Septeasa%20Lagu%20Viral%20TikTok.mp3" loop preload="metadata" playsinline></audio>
+  <audio id="local-audio-player" src="./2001x%20-%20Adrian%20Khalif%20Acoustic%20Live%20Cover%20By%20Yurisana%20Septeasa%20Lagu%20Viral%20TikTok.mp3" loop preload="auto" playsinline></audio>
 
   <!-- Embedded Export Config Script -->
   <script id="embedded-config-script">
@@ -1223,28 +1223,23 @@
         }
 
         function startMusic() {
-          const audioEl = document.getElementById('local-audio-player');
-          if (!audioEl) return;
+          const a=document.getElementById('local-audio-player');
+          if(!a)return;
           stopMusicBoxOnly();
-          const requestedSource = state.customAudioData || BUNDLED_AUDIO_URL;
-          if (audioEl.getAttribute('src') !== requestedSource) audioEl.setAttribute('src', requestedSource);
-          audioEl.muted = false;
-          audioEl.volume = 0.8;
-          const status = document.getElementById('yt-status-pill');
-          const report = function (err) {
-            isMusicPlaying = false;
-            updateMusicVisuals();
-            const detail = audioEl.error ? 'Media error ' + audioEl.error.code : (err && err.name || 'Audio error');
-            if (status) status.textContent = '⚠️ ' + detail + ' — tekan Play lagi';
-            showToast('Lagu belum bisa diputar: ' + detail, '⚠️');
-          };
-          try {
-            const promise = audioEl.play();
-            if (promise) promise.then(function () {
-              isMusicPlaying = !audioEl.paused;
-              updateMusicVisuals();
-            }).catch(report);
-          } catch (err) { report(err); }
+          const status=document.getElementById('yt-status-pill');
+          const sources=[BUNDLED_AUDIO_URL,"https://raw.githubusercontent.com/strewscc-cmd/ultahpapip/main/2001x%20-%20Adrian%20Khalif%20Acoustic%20Live%20Cover%20By%20Yurisana%20Septeasa%20Lagu%20Viral%20TikTok.mp3"];
+          let index=0;
+          function attempt(){
+            const source=sources[index];
+            if(a.getAttribute('src')!==source || a.error){a.src=source;a.load();}
+            a.muted=false;a.volume=1;
+            a.play().then(()=>{isMusicPlaying=true;updateMusicVisuals();}).catch(err=>{
+              if(index===0 && err.name!=='NotAllowedError' && err.name!=='AbortError'){index++;attempt();return;}
+              isMusicPlaying=false;updateMusicVisuals();
+              if(status)status.textContent='Musik belum bisa diputar ('+(a.error?'media '+a.error.code:err.name)+'). Ketuk piringan untuk mencoba lagi.';
+            });
+          }
+          attempt();
         }
 
         function stopMusic() {
@@ -2054,7 +2049,6 @@
           });
         }
 
-        loadYouTubeApiScript();
         syncAllUI();
         goToSlide(1, true);
       } catch (err) {
