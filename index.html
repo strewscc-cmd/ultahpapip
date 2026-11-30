@@ -389,19 +389,12 @@
            SLIDE 2: 02 OUR SONG — DUA RIBU SATU KALI (VINYL + VISIBLE YT BOX)
            ==================================================================== -->
       <section id="slide-2" class="slide-panel flex-col items-center justify-center text-center">
-        <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.18em]" style="color: var(--primary);">
-          🎵 02 Our Song — Dua Ribu Satu Kali 🎵
-        </span>
-        <h2 class="font-serif-editorial italic text-xl sm:text-3xl font-bold mb-1" style="color: var(--primary-dark);">
-          <span id="song-title-display">Dua Ribu Satu Kali</span> — <span id="song-artist-display" style="color: var(--accent);">Adrian Khalif</span>
-        </h2>
-
         <!-- Vinyl Disc + Visible Mini YouTube Player Slot -->
         <div class="my-1.5 flex flex-wrap items-center justify-center gap-4 sm:gap-6">
           <!-- Spinning Vinyl + Tonearm -->
           <div class="relative flex items-center justify-center">
-            <button id="vinyl-tap-btn" type="button" onclick="window.app && window.app.toggleMusic()"
-                    class="interactive-btn relative w-28 h-28 sm:w-32 sm:h-32 rounded-full focus:outline-none">
+            <button id="vinyl-tap-btn" aria-label="Putar atau jeda musik" type="button" onclick="window.app && window.app.toggleMusic()"
+                    class="interactive-btn relative w-48 h-48 sm:w-64 sm:h-64 rounded-full focus:outline-none">
               <svg id="vinyl-svg" class="w-full h-full drop-shadow-lg" viewBox="0 0 180 180" fill="none">
                 <circle cx="90" cy="90" r="86" fill="#18181B" stroke="#09090B" stroke-width="2"/>
                 <circle cx="90" cy="90" r="75" stroke="#27272A" stroke-width="1.2"/>
@@ -424,42 +417,8 @@
             </svg>
           </div>
 
-          <!-- Visible YouTube Embed Slot (240x135px on desktop, 210x118px on mobile so YouTube never blocks playback) -->
-          <div id="yt-inline-slot" class="hidden rounded-2xl overflow-hidden border-2 shadow-md bg-black flex items-center justify-center"
-               style="border-color: var(--border-color);">
-            <!-- #yt-player-shell gets docked right here when YouTube URL is set -->
-          </div>
-        </div>
-
-
-        <div class="w-full max-w-xs text-center mb-1">
-          <button type="button" class="interactive-btn text-[11px] underline" style="color:var(--primary-dark)" onclick="const a=document.getElementById('local-audio-player'); a.controls=true; a.style.cssText='display:block;width:100%;height:38px'; this.after(a);">Buka pemutar audio manual</button>
-          <a class="block text-[10px] underline" style="color:var(--text-muted)" href="./2001x%20-%20Adrian%20Khalif%20Acoustic%20Live%20Cover%20By%20Yurisana%20Septeasa%20Lagu%20Viral%20TikTok.mp3" target="_blank" rel="noopener">Tes file lagu langsung ↗</a>
-        </div>
-        <!-- Song Story & Highlighted Original Indonesian Lyric (No English translation) -->
-        <div class="w-full max-w-xl rounded-2xl px-3.5 py-2 border mb-2 overflow-y-auto max-h-[140px] thin-scroll"
-             style="background-color: var(--card-sub); border-color: var(--border-color);">
-          <p id="song-lyric-display" class="font-handwriting text-lg sm:text-xl font-bold leading-snug mb-1" style="color: var(--accent);">
-            “Dua ribu satu kali, ku jatuh cinta lagi...”
-          </p>
-          <p id="song-story-display" class="text-[11px] sm:text-xs font-medium leading-relaxed text-slate-700">
-            Kalau hubungan kita punya soundtrack, Adek mau lagu ini jadi salah satunya. Karena walaupun kadang Adek marah-marah, kadang grrrr, kadang Papip bikin kesel, ujung-ujungnya Adek tetap mau ngobrol lagi sama Papip. Tetap mau ketawa bareng, tetap mau dimengerti, dan tetap mau belajar memahami Papip juga. <em class="font-semibold" style="color: var(--primary-dark);">Because even on our grrr days, I still want it to be you.</em>
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-center gap-2">
-          <button id="vinyl-play-pill" type="button" onclick="window.app && window.app.toggleMusic()"
-                  class="interactive-btn px-5 py-1.5 rounded-full text-xs font-bold text-white shadow-md hover:scale-105 transition flex items-center gap-2"
-                  style="background-color: var(--primary);">
-            <span id="vinyl-play-icon">▶</span>
-            <span id="vinyl-play-label">Play Music</span>
-          </button>
-          <span id="yt-status-pill" class="px-3 py-1 rounded-full text-[11px] font-bold border"
-                style="background-color: var(--card-bg); border-color: var(--border-color); color: var(--text-muted);">
-            🎧 Lagu 2001x siap diputar
-          </span>
-        </div>
-      </section>
+</div><p id="song-lyric-display" class="font-handwriting text-2xl sm:text-4xl font-bold max-w-md leading-snug mt-5" style="color:var(--accent)">“biar 2000x kita bertengkar tapi, yang penting kau balik baik lagi”</p><span id="yt-status-pill" role="status" class="text-xs mt-2"></span>
+</section>
 
       <!-- ====================================================================
            SLIDE 3: 01 MAKE A WISH, PAPIP! (INTERACTIVE BIRTHDAY CAKE)
@@ -592,10 +551,11 @@
       <!-- ====================================================================
            SLIDE 5: 04 FROM A TWEET TO US & NOVEMBER 2026 CALENDAR
            ==================================================================== -->
-      <section id="slide-5" class="slide-panel flex-col items-center">
+      <section id="slide-5" class="slide-panel flex-col items-center justify-center"><header class="text-center mb-4"><span class="text-xs uppercase tracking-widest" style="color:var(--accent)">A very special day</span><h2 class="font-serif-editorial italic text-3xl font-bold" style="color:var(--primary-dark)">The Birthday Calendar</h2></header><div class="w-full max-w-md"><div class="archive-calendar"><div class="flex items-center justify-between mb-2"><strong id="cal-month-label" class="font-serif-editorial italic text-lg">November 2026</strong><span>♡ 30 November · 34th birthday</span></div><div class="grid grid-cols-7 text-center text-xs mb-1"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div id="cal-grid" class="grid grid-cols-7 text-center text-sm"></div><p class="font-handwriting text-lg text-center mt-2">Hari lahir manusia favorit Adek!</p></div></div><p class="font-handwriting text-xl text-center" style="color:var(--accent)">30 November — hari dunia kedatangan Papip, dan Adek punya alasan untuk merayakannya. ♡</p></section>
+      <section id="slide-6" class="slide-panel flex-col items-center">
         <header class="text-center shrink-0 mb-2"><span class="text-[10px] font-bold uppercase tracking-widest" style="color:var(--accent)">Private collection · 10 memories</span><h2 class="font-serif-editorial italic text-2xl sm:text-3xl font-bold" style="color:var(--primary-dark)">The Adek &amp; Papip Archives</h2><p class="font-handwriting text-base" style="color:var(--accent)">Koleksi manusia favorit Adek ♡</p></header>
         <div class="archive-scroll thin-scroll">
-        <div class="archive-calendar"><div class="flex items-center justify-between mb-2"><strong id="cal-month-label" class="font-serif-editorial italic text-lg">November 2026</strong><span>♡ 30 November · 34th birthday</span></div><div class="grid grid-cols-7 text-center text-xs mb-1"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div><div id="cal-grid" class="grid grid-cols-7 text-center text-sm"></div><p class="font-handwriting text-lg text-center mt-2">Hari lahir manusia favorit Adek!</p></div><div class="archive-grid"><figure class="archive-polaroid"><img src="./BeautyPlus_20261011101055110_save.jpg" alt="Kenangan 1" loading="lazy" onclick="window.app.openMemory(0)" tabindex="0" onkeydown="if(event.key==='Enter')window.app.openMemory(0)"><figcaption><small>MEMORY 01 ♡</small>Bukti bahwa Adek pernah sabar menghadapi Papip.</figcaption></figure>
+        <div class="archive-grid"><figure class="archive-polaroid"><img src="./BeautyPlus_20261011101055110_save.jpg" alt="Kenangan 1" loading="lazy" onclick="window.app.openMemory(0)" tabindex="0" onkeydown="if(event.key==='Enter')window.app.openMemory(0)"><figcaption><small>MEMORY 01 ♡</small>Bukti bahwa Adek pernah sabar menghadapi Papip.</figcaption></figure>
 <figure class="archive-polaroid"><img src="./BeautyPlus_20261013135200940_save.jpg" alt="Kenangan 2" loading="lazy" onclick="window.app.openMemory(1)" tabindex="0" onkeydown="if(event.key==='Enter')window.app.openMemory(1)"><figcaption><small>MEMORY 02 ♡</small>Papip boleh kudet, tapi jangan kudet soal sayang Adek.</figcaption></figure>
 <figure class="archive-polaroid"><img src="./BeautyPlus_20261031181536847_save.jpg" alt="Kenangan 3" loading="lazy" onclick="window.app.openMemory(2)" tabindex="0" onkeydown="if(event.key==='Enter')window.app.openMemory(2)"><figcaption><small>MEMORY 03 ♡</small>Dua manusia, satu cerita, dan banyak pertanyaan random.</figcaption></figure>
 <figure class="archive-polaroid"><img src="./BeautyPlus_20261114205835764_save.jpg" alt="Kenangan 4" loading="lazy" onclick="window.app.openMemory(3)" tabindex="0" onkeydown="if(event.key==='Enter')window.app.openMemory(3)"><figcaption><small>MEMORY 04 ♡</small>Adek kalau lagi nggak grrrr ternyata manis juga.</figcaption></figure>
@@ -612,20 +572,21 @@
       <!-- ====================================================================
            SLIDE 6: 05 TEN REASONS WHY I LOVE YOU (SPIRAL NOTEBOOK)
            ==================================================================== -->
-      <section id="slide-6" class="slide-panel flex-col items-center">
+      <section id="slide-7" class="slide-panel flex-col items-center">
         <header class="text-center shrink-0 mb-2"><span class="text-[10px] font-bold uppercase tracking-widest" style="color:var(--accent)">A little thank you to the universe</span><h2 class="font-serif-editorial italic text-2xl sm:text-3xl font-bold" style="color:var(--primary-dark)">From a Tweet to Us</h2><p class="font-handwriting text-lg" style="color:var(--accent)">Of all the people, I'm glad it was you.</p></header>
         <div class="gratitude-paper thin-scroll">
           <div class="gratitude-tweet"><span>𝕏</span><div><strong>One little reply...</strong><p>...and somehow, here we are. ♡</p></div></div>
-          <p id="tweet-story-display">Kadang Adek masih suka mikir, lucu banget ya cara kita kenal. Dari sekian banyak tweet yang lewat, kenapa waktu itu Adek memilih untuk membalas tweet Papip? Adek nggak tahu kalau keputusan sekecil itu ternyata akan membawa seseorang yang begitu berarti ke kehidupan Adek.</p>
-          <p>Adek bersyukur bukan cuma karena akhirnya punya seseorang untuk disayang, tapi karena orang itu adalah Papip. Seseorang yang mau mendengarkan cerita random Adek, yang suka bertanya apakah Adek happy, dan yang kadang cuma menjawab “iya, ayo” tapi berhasil bikin Adek senang.</p>
-          <p>Adek tahu Papip punya kehidupan sendiri, pekerjaan, tanggung jawab, dan hari-hari yang melelahkan. Makanya setiap waktu yang Papip luangkan, setiap perhatian kecil, dan setiap usaha Papip untuk memahami Adek punya arti yang besar buat Adek.</p>
-          <p>Memang nggak setiap hari kita manis. Ada hari ketika Adek grrrr, ada hari ketika Papip cuek atau lupa. Tapi di antara semua itu, Adek tetap bersyukur punya kesempatan untuk mengenal Papip, menyayangi Papip, dan belajar memahami Papip sedikit demi sedikit.</p>
-          <p>Terima kasih sudah hadir di kehidupan Adek. Adek berharap kita masih punya banyak kesempatan untuk membuat kenangan baru, tertawa karena hal-hal receh, dan saling menemani tanpa kehilangan diri kita sendiri.</p>
-          <p class="gratitude-ending font-handwriting">If I could go back to that day, I'd reply to your tweet all over again. Thank you for being you, Papip. ♡</p>
-          <p class="text-right font-handwriting text-lg">With love, Adek.</p>
+          <p id="tweet-story-display">Kalau Adek ingat-ingat lagi perjalanan kita sejak pertama kenal dari sebuah tweet, rasanya lucu. Adek nggak langsung tahu bagaimana caranya memahami Papip, dan Papip juga nggak selalu tahu bagaimana caranya memahami Adek.</p>
+<p>Dulu Adek sering kesel karena Papip suka menyimpulkan sesuatu sendiri, padahal Adek belum tentu merasa atau berpikir seperti yang Papip bayangkan. Kadang Adek cuma ingin ditanya, ingin punya kesempatan menjelaskan apa yang sebenarnya Adek rasakan.</p>
+<p>Kalau ada masalah, dulu Papip lebih sering menghindar atau memilih diam. Sementara Adek justru ingin ngobrol, bukan untuk memperpanjang masalah, tapi supaya kita bisa saling mengerti. Rasanya menyebalkan ketika Adek ingin mendekat, tapi kita malah sama-sama menjauh.</p>
+<p>Tapi sekarang Adek melihat banyak hal berubah. Papip mulai bertanya sebelum menyimpulkan, mulai mau mendengarkan, dan mau berdiskusi tentang hal-hal yang dulu mungkin lebih mudah dihindari. Buat Adek, perubahan kecil itu nggak kecil sama sekali.</p>
+<p>Adek nggak berharap Papip selalu tahu harus berkata apa. Adek juga masih belajar menyampaikan perasaan tanpa langsung grrrr. Yang membuat Adek bahagia adalah melihat kita sama-sama mau belajar, bahkan ketika cara kita menghadapi sesuatu berbeda.</p>
+<p>Adek sayang Papip bukan karena hubungan kita selalu mudah, tapi karena Adek melihat usaha Papip untuk membuatnya lebih baik. Terima kasih sudah mau bertanya, mendengarkan, dan mencoba memahami Adek. Adek melihat usaha itu, dan Adek menghargainya.</p>
+<p class="gratitude-ending font-handwriting">Dari satu tweet, sampai dua orang yang masih belajar memahami satu sama lain. Adek senang orang itu Papip. ♡</p>
+<p class="text-right font-handwriting text-lg">With love, Adek.</p>
         </div>
       </section>
-      <section id="slide-7" class="slide-panel flex-col items-center justify-center">
+      <section id="slide-8" class="slide-panel flex-col items-center justify-center">
         <div class="text-center mb-1.5">
           <span class="text-[10px] font-bold uppercase tracking-widest" style="color: var(--accent);">
             Tap each heart to stamp ♥
@@ -659,7 +620,7 @@
       <!-- ====================================================================
            SLIDE 7: 06 A VERY IMPORTANT QUESTION (YELLOW CHICK QUIZ)
            ==================================================================== -->
-      <section id="slide-8" class="slide-panel flex-col items-center justify-center text-center">
+      <section id="slide-9" class="slide-panel flex-col items-center justify-center text-center">
         <span id="chick-badge" class="px-3 py-0.5 rounded-full text-[11px] font-bold mb-1"
               style="background-color: var(--accent-soft); color: var(--accent);">
           🐥 06 A Very Important Question
@@ -742,7 +703,7 @@
       <!-- ====================================================================
            SLIDE 8: 07 UNTIL YOUR NEXT BIRTHDAY (CLOSING MESSAGE)
            ==================================================================== -->
-      <section id="slide-9" class="slide-panel flex-col items-center justify-center text-center">
+      <section id="slide-10" class="slide-panel flex-col items-center justify-center text-center">
         <span class="px-3 py-0.5 rounded-full text-[11px] font-bold mb-1"
               style="background-color: var(--accent-soft); color: var(--accent);">
           🎂 07 Until Your Next Birthday
@@ -813,40 +774,14 @@
   <button id="floating-edit-btn" type="button" onclick="window.app && window.app.openEditor()"
           class="interactive-btn fixed bottom-3.5 right-3.5 z-30 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold text-white shadow-lg hover:scale-105 transition flex items-center gap-1.5"
           style="background-color: var(--accent);">
-    <span>✏️</span>
-    <span>Edit & Foto</span>
+    <span>🎨</span>
+    <span>Warna</span>
   </button>
 
   <!-- ========================================================================
        EDIT & FOTO MODAL OVERLAY
        ======================================================================== -->
-  <div id="editor-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-3 sm:p-5 bg-black/50 backdrop-blur-xs">
-    <div class="w-full max-w-lg max-h-[88dvh] bg-white rounded-3xl border-2 shadow-2xl flex flex-col overflow-hidden"
-         style="border-color: var(--border-color);">
-      <div class="px-5 py-3.5 border-b flex items-center justify-between" style="background-color: var(--card-sub);">
-        <div>
-          <h3 class="font-serif-editorial italic text-xl font-bold" style="color: var(--primary-dark);">Edit & Custom Foto ✨</h3>
-          <p class="text-[11px]" style="color: var(--text-muted);">Perubahan langsung tersimpan otomatis</p>
-        </div>
-        <button id="close-editor-btn" type="button" onclick="window.app && window.app.closeEditor()"
-                class="interactive-btn w-8 h-8 rounded-full bg-white border font-bold text-gray-700 hover:bg-rose-50">✕</button>
-      </div>
-
-      <div class="grid grid-cols-3 border-b text-xs font-bold bg-gray-50">
-        <button type="button" data-tab="panel-general" onclick="window.app && window.app.switchEditorTab('panel-general', this)"
-                class="interactive-btn modal-tab-btn py-2.5 border-b-2 border-[var(--primary)] bg-white text-[var(--primary-dark)]">🎨 Tema & Nama</button>
-        <button type="button" data-tab="panel-content" onclick="window.app && window.app.switchEditorTab('panel-content', this)"
-                class="interactive-btn modal-tab-btn py-2.5 border-b-2 border-transparent text-gray-500">💌 Surat & Lagu</button>
-        <button type="button" data-tab="panel-photos" onclick="window.app && window.app.switchEditorTab('panel-photos', this)"
-                class="interactive-btn modal-tab-btn py-2.5 border-b-2 border-transparent text-gray-500">📸 Upload Foto</button>
-      </div>
-
-      <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 text-xs sm:text-sm thin-scroll">
-        <!-- TAB 1: TEMA & NAMA -->
-        <div id="panel-general" class="modal-tab-panel space-y-3.5">
-          <div>
-            <label class="block text-xs font-bold uppercase text-gray-500 mb-1.5">Pilih Tema Warna</label>
-            <div class="grid grid-cols-3 gap-2">
+  <div id="editor-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/50"><div class="w-full max-w-sm bg-white rounded-3xl p-5 shadow-xl"><div class="flex justify-between items-center mb-4"><h3 class="font-serif-editorial italic text-xl font-bold" style="color:var(--primary-dark)">Pilih warna tema</h3><button type="button" onclick="window.app.closeEditor()" aria-label="Tutup">✕</button></div><div><div class="grid grid-cols-3 gap-2">
               <button type="button" data-theme-choice="sky" onclick="window.app && window.app.setTheme('sky')"
                       class="interactive-btn theme-btn p-2 rounded-xl border-2 border-[var(--primary)] bg-[#F0F5FD] text-center">
                 <span class="w-5 h-5 rounded-full mx-auto mb-1 block bg-[#4A6FA5] border border-white"></span>
@@ -865,140 +800,7 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs font-bold text-gray-600 mb-1">Panggilan Cover</label>
-              <input id="inp-bf-name" type="text" class="w-full px-3 py-2 rounded-xl border" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-gray-600 mb-1">Nama Pengirim</label>
-              <input id="inp-sender-name" type="text" class="w-full px-3 py-2 rounded-xl border" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-gray-600 mb-1">Tanggal Ulang Tahun</label>
-            <input id="inp-bday-date" type="date" class="w-full px-3 py-2 rounded-xl border" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-gray-600 mb-1">Subjudul Halaman Awal</label>
-            <input id="inp-subtitle" type="text" class="w-full px-3 py-2 rounded-xl border" />
-          </div>
-        </div>
-
-        <!-- TAB 2: SURAT & LAGU -->
-        <div id="panel-content" class="modal-tab-panel hidden space-y-3">
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label class="block text-xs font-bold text-gray-600 mb-1">Judul Lagu</label>
-              <input id="inp-song-title" type="text" class="w-full px-3 py-1.5 rounded-xl border" />
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-gray-600 mb-1">Penyanyi</label>
-              <input id="inp-song-artist" type="text" class="w-full px-3 py-1.5 rounded-xl border" />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-gray-600 mb-1">Lirik Lagu (Bahasa Asli)</label>
-            <input id="inp-song-lyric" type="text" class="w-full px-3 py-1.5 rounded-xl border" />
-          </div>
-
-          <!-- YouTube URL + Direct MP3 Upload -->
-          <div class="p-3 rounded-2xl border space-y-2.5" style="background-color: var(--card-sub); border-color: var(--border-color);">
-            <div class="flex items-center justify-between">
-              <label class="block text-xs font-bold" style="color: var(--primary-dark);">🎬 Opsi 1: Link Lagu YouTube</label>
-              <button type="button" onclick="window.app && window.app.testYoutubeSong()"
-                      class="interactive-btn px-3 py-1 rounded-full text-[11px] font-bold text-white shadow-xs hover:opacity-90"
-                      style="background-color: var(--accent);">
-                Tes Lagu ▶
-              </button>
-            </div>
-            <input id="inp-yt-url" type="text" placeholder="https://www.youtube.com/watch?v=... atau youtu.be/..."
-                   class="w-full px-3 py-1.5 rounded-xl border bg-white text-xs" />
-            <div class="flex items-center justify-between gap-2">
-              <label for="inp-yt-start" class="text-[11px] font-bold text-gray-600">Mulai dari detik ke- (misal 45 untuk reff):</label>
-              <input id="inp-yt-start" type="number" min="0" step="1" value="0"
-                     class="w-20 px-2.5 py-1 rounded-xl border bg-white text-xs text-center font-bold" />
-            </div>
-            <p class="text-[10px] text-gray-500 leading-snug">
-              Catatan: Beberapa video musik resmi memblokir pemutaran di website luar (Error 150). Jika terblokir, gunakan video lirik/audio YouTube lain atau upload file MP3 di bawah!
-            </p>
-
-            <div class="border-t pt-2" style="border-color: var(--border-color);">
-              <div class="flex items-center justify-between mb-1">
-                <label class="block text-xs font-bold" style="color: var(--primary-dark);">🎧 Opsi 2: Upload File Audio (.mp3 / .m4a)</label>
-                <button id="clear-mp3-btn" type="button" onclick="window.app && window.app.clearCustomAudio()"
-                        class="interactive-btn hidden text-[10px] font-bold text-rose-600 underline">
-                  Hapus Audio
-                </button>
-              </div>
-              <input id="inp-mp3-file" type="file" accept="audio/*" class="block w-full text-xs text-gray-600" />
-              <p id="mp3-status-label" class="text-[10px] text-gray-500 mt-1">
-                100% anti-blokir &amp; tetap jalan bahkan saat offline!
-              </p>
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-gray-600 mb-1">Isi Surat Cinta (Slide 4)</label>
-            <textarea id="inp-letter-body" rows="4" class="w-full px-3 py-2 rounded-xl border text-xs leading-relaxed"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold text-gray-600 mb-1">10 Reasons Why I Love You (1 baris = 1 alasan)</label>
-            <textarea id="inp-reasons" rows="5" class="w-full px-3 py-2 rounded-xl border text-xs leading-relaxed"></textarea>
-          </div>
-        </div>
-
-        <!-- TAB 3: UPLOAD FOTO -->
-        <div id="panel-photos" class="modal-tab-panel hidden space-y-3">
-          <div>
-            <label class="block text-xs font-bold text-gray-700 mb-1">1. Foto Polaroid Surat (Slide 4)</label>
-            <input type="file" accept="image/*" data-photo-slot="letter" class="photo-file-inp block w-full text-xs" />
-          </div>
-
-          <div class="border-t pt-2.5">
-            <label class="block text-xs font-bold text-gray-700 mb-1.5">2. Photobooth Strip 3 Foto (Slide 5 Kiri)</label>
-            <div class="space-y-1.5">
-              <input type="file" accept="image/*" data-photo-slot="strip0" class="photo-file-inp block w-full text-xs" />
-              <input type="file" accept="image/*" data-photo-slot="strip1" class="photo-file-inp block w-full text-xs" />
-              <input type="file" accept="image/*" data-photo-slot="strip2" class="photo-file-inp block w-full text-xs" />
-            </div>
-          </div>
-
-          <div class="border-t pt-2.5 space-y-2">
-            <label class="block text-xs font-bold text-gray-700">3. 2 Polaroid Kenangan (Slide 5 Kanan)</label>
-            <div class="p-2 rounded-xl bg-gray-50 border space-y-1">
-              <input type="file" accept="image/*" data-photo-slot="snap0" class="photo-file-inp block w-full text-xs" />
-              <input id="inp-snap-cap-0" type="text" class="w-full px-2 py-1 text-xs rounded border" />
-            </div>
-            <div class="p-2 rounded-xl bg-gray-50 border space-y-1">
-              <input type="file" accept="image/*" data-photo-slot="snap1" class="photo-file-inp block w-full text-xs" />
-              <input id="inp-snap-cap-1" type="text" class="w-full px-2 py-1 text-xs rounded border" />
-            </div>
-          </div>
-
-          <button id="reset-all-btn" type="button" onclick="window.app && window.app.resetAll()"
-                  class="interactive-btn w-full py-2 rounded-xl border text-xs font-bold text-gray-600 hover:bg-gray-100">
-            ↺ Reset ke Pengaturan Awal
-          </button>
-        </div>
-      </div>
-
-      <!-- Modal Footer: Export Standalone HTML -->
-      <div class="p-4 border-t bg-gray-50">
-        <button id="export-html-btn" type="button" onclick="window.app && window.app.exportStandaloneHtml()"
-                class="interactive-btn w-full py-2.5 px-4 rounded-2xl font-bold text-xs sm:text-sm text-white shadow-md hover:opacity-95 transition flex items-center justify-center gap-2"
-                style="background-color: var(--accent);">
-          <span>🎁</span>
-          <span>Download Siap Kirim (.html)</span>
-        </button>
-      </div>
-    </div>
-  </div>
-
+<p class="text-xs text-center text-gray-500 mt-3">Isi kado tetap sama. ♡</p></div></div>
   <!-- Properly-sized YouTube Player Shell (220x124px minimum so YouTube IFrame API never blocks playback) -->
   <div id="yt-player-shell" class="yt-dock-offscreen">
     <div id="yt-player-mount" class="w-full h-full"></div>
@@ -1018,7 +820,7 @@
 
       try {
         const STORAGE_KEY = 'cute_bf_bday_slides_v4';
-        const TOTAL_SLIDES = 9;
+        const TOTAL_SLIDES = 10;
         let currentSlide = 1;
         let galleryIndex = 0;
 
@@ -1068,7 +870,7 @@
             '34 years of being alive, and somehow, I got lucky enough to be part of your story. A little birthday gift, made with so much love (and a little bit of drama), by Adek. For my favorite old man, my favorite person, and my Papip.',
           songTitle: 'Dua Ribu Satu Kali',
           songArtist: 'Adrian Khalif',
-          songLyric: 'Dua ribu satu kali, ku jatuh cinta lagi...',
+          songLyric: 'biar 2000x kita bertengkar tapi, yang penting kau balik baik lagi',
           youtubeUrl: '',
           youtubeStart: 0,
           customAudioData: '',
@@ -1095,47 +897,11 @@
            2. STATE PERSISTENCE (EXPORTED DATA + LOCALSTORAGE)
            -------------------------------------------------------------------- */
         function loadState() {
-          if (window.__BIRTHDAY_EXPORT_DATA__ && typeof window.__BIRTHDAY_EXPORT_DATA__ === 'object') {
-            return {
-              ...DEFAULT_STATE,
-              ...window.__BIRTHDAY_EXPORT_DATA__,
-              photos: {
-                ...DEFAULT_PHOTOS,
-                ...(window.__BIRTHDAY_EXPORT_DATA__.photos || {})
-              }
-            };
-          }
-          try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (raw) {
-              const parsed = JSON.parse(raw);
-              // Migrate older visits: former SVG placeholders were saved as photo URLs.
-              if (parsed.photos && typeof parsed.photos === 'object') {
-                for (const slot of Object.keys(DEFAULT_PHOTOS)) {
-                  if (!parsed.photos[slot] || String(parsed.photos[slot]).startsWith('data:image/svg+xml')) {
-                    parsed.photos[slot] = DEFAULT_PHOTOS[slot];
-                  }
-                }
-              }
-              return {
-                ...DEFAULT_STATE,
-                ...parsed,
-                photos: {
-                  ...DEFAULT_PHOTOS,
-                  ...(parsed.photos || {})
-                }
-              };
-            }
-          } catch (e) {}
-          return JSON.parse(JSON.stringify(DEFAULT_STATE));
+          const fresh=JSON.parse(JSON.stringify(DEFAULT_STATE));
+          try { const saved=JSON.parse(localStorage.getItem(STORAGE_KEY)||'{}'); if(['sky','matcha','maroon'].includes(saved.theme)) fresh.theme=saved.theme; } catch(e){}
+          return fresh;
         }
-
-        function saveState() {
-          if (state.isExported) return;
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-          } catch (e) {}
-        }
+        function saveState() { try { localStorage.setItem(STORAGE_KEY,JSON.stringify({theme:state.theme})); } catch(e){} }
 
         let state = loadState();
 
@@ -1414,25 +1180,7 @@
             }
           }
 
-          if (ytStatus) {
-            if (hasMp3) {
-              ytStatus.textContent = isMusicPlaying
-                ? '🎧 2001x sedang diputar ♪'
-                : '🎧 2001x siap diputar ♪';
-              ytStatus.style.color = 'var(--accent)';
-            } else if (vid && ytEmbedError) {
-              ytStatus.textContent = '⚠️ Video YT diblokir pemilik (ganti link / upload MP3)';
-              ytStatus.style.color = '#DC2626';
-            } else if (vid) {
-              ytStatus.textContent = isMusicPlaying
-                ? '🎵 Memutar dari YouTube ♪'
-                : '🎬 Lagu YouTube siap (atau tap video di atas)';
-              ytStatus.style.color = 'var(--accent)';
-            } else {
-              ytStatus.textContent = '🎹 Music Box (Tempel link YouTube / MP3 di Edit & Foto)';
-              ytStatus.style.color = 'var(--text-muted)';
-            }
-          }
+          if (ytStatus) ytStatus.textContent = '';
         }
 
         function stopMusicBoxOnly() {
