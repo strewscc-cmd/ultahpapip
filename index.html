@@ -443,6 +443,10 @@
           </div>
         </div>
 
+        <div class="w-full max-w-xs text-center mb-1">
+          <button type="button" class="interactive-btn text-[11px] underline" style="color:var(--primary-dark)" onclick="const a=document.getElementById('local-audio-player'); a.controls=true; a.style.cssText='display:block;width:100%;height:38px'; this.after(a);">Buka pemutar audio manual</button>
+          <a class="block text-[10px] underline" style="color:var(--text-muted)" href="./2001x%20-%20Adrian%20Khalif%20Acoustic%20Live%20Cover%20By%20Yurisana%20Septeasa%20Lagu%20Viral%20TikTok.mp3" target="_blank" rel="noopener">Tes file lagu langsung ↗</a>
+        </div>
         <!-- Song Story & Highlighted Original Indonesian Lyric (No English translation) -->
         <div class="w-full max-w-xl rounded-2xl px-3.5 py-2 border mb-2 overflow-y-auto max-h-[140px] thin-scroll"
              style="background-color: var(--card-sub); border-color: var(--border-color);">
@@ -1065,7 +1069,7 @@
   </div>
 
   <!-- Optional Local MP3/M4A Audio Element -->
-  <audio id="local-audio-player" loop preload="auto"></audio>
+  <audio id="local-audio-player" src="./2001x%20-%20Adrian%20Khalif%20Acoustic%20Live%20Cover%20By%20Yurisana%20Septeasa%20Lagu%20Viral%20TikTok.mp3" loop preload="metadata" playsinline></audio>
 
   <!-- Embedded Export Config Script -->
   <script id="embedded-config-script">
@@ -1116,7 +1120,7 @@
           "./1_20261018_141833_0000.png",
           "./Limited Edition For Keenan Only_20261018_134456_0000.png"
         ];
-        const BUNDLED_AUDIO_URL = "./2001x - Adrian Khalif Acoustic Live Cover By Yurisana Septeasa Lagu Viral TikTok.mp3";
+        const BUNDLED_AUDIO_URL = "./2001x%20-%20Adrian%20Khalif%20Acoustic%20Live%20Cover%20By%20Yurisana%20Septeasa%20Lagu%20Viral%20TikTok.mp3";
 
         const DEFAULT_STATE = {
           isExported: false,
@@ -1535,59 +1539,27 @@
 
         function startMusic() {
           const audioEl = document.getElementById('local-audio-player');
-
-          // Priority 1: Uploaded MP3/M4A, otherwise the bundled song in this repository.
-          if (audioEl) {
-            stopMusicBoxOnly();
-            if (ytPlayer && ytPlayerReady && typeof ytPlayer.pauseVideo === 'function') {
-              try { ytPlayer.pauseVideo(); } catch (e) {}
-            }
-            const requestedSource = state.customAudioData || BUNDLED_AUDIO_URL;
-            if (audioEl.getAttribute('src') !== requestedSource) {
-              audioEl.setAttribute('src', requestedSource);
-              audioEl.load();
-            }
-            const startSec = Math.max(0, parseInt(state.youtubeStart, 10) || 0);
-            if (audioEl.currentTime < 1 && startSec > 0) {
-              try { audioEl.currentTime = startSec; } catch (e) {}
-            }
-            audioEl.play().then(function () {
-              isMusicPlaying = true;
-              updateMusicVisuals();
-            }).catch(function () {
-              startMusicBoxFallback();
-            });
-            return;
-          }
-
-          // Priority 2: YouTube IFrame Player
-          const vid = extractYouTubeId(state.youtubeUrl);
-          if (vid && !ytEmbedError) {
-            stopMusicBoxOnly();
-            isMusicPlaying = true;
+          if (!audioEl) return;
+          stopMusicBoxOnly();
+          const requestedSource = state.customAudioData || BUNDLED_AUDIO_URL;
+          if (audioEl.getAttribute('src') !== requestedSource) audioEl.setAttribute('src', requestedSource);
+          audioEl.muted = false;
+          audioEl.volume = 0.8;
+          const status = document.getElementById('yt-status-pill');
+          const report = function (err) {
+            isMusicPlaying = false;
             updateMusicVisuals();
-            if (ytPlayer && ytPlayerReady) {
-              try {
-                const startSec = Math.max(0, parseInt(state.youtubeStart, 10) || 0);
-                if (loadedYtVideoId !== vid) {
-                  loadedYtVideoId = vid;
-                  ytPlayer.loadVideoById({ videoId: vid, startSeconds: startSec });
-                }
-                ytPlayer.unMute();
-                ytPlayer.setVolume(100);
-                ytPlayer.playVideo();
-              } catch (e) {
-                startMusicBoxFallback();
-              }
-            } else {
-              initYouTubePlayer(vid, true);
-            }
-            return;
-          }
-
-          // Priority 3: Gentle Music Box
-          if (isMusicPlaying && musicLoopTimer) return;
-          startMusicBoxFallback();
+            const detail = audioEl.error ? 'Media error ' + audioEl.error.code : (err && err.name || 'Audio error');
+            if (status) status.textContent = '⚠️ ' + detail + ' — tekan Play lagi';
+            showToast('Lagu belum bisa diputar: ' + detail, '⚠️');
+          };
+          try {
+            const promise = audioEl.play();
+            if (promise) promise.then(function () {
+              isMusicPlaying = !audioEl.paused;
+              updateMusicVisuals();
+            }).catch(report);
+          } catch (err) { report(err); }
         }
 
         function stopMusic() {
@@ -1917,9 +1889,9 @@
 
         window.app = {
           startSurprise: function () {
+            startMusic();
             burstConfetti();
             goToSlide(2, true);
-            startMusic();
           },
 
           goToSlide: function (n) {
