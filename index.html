@@ -261,7 +261,8 @@
     @media (max-height:700px) { .gallery-photo-frame { height:70px; } }
     @media (max-width:380px) { .gallery-photo-frame { height:75px; } }
     @media (prefers-reduced-motion:reduce) { .vinyl-spinning,.animate-float,.animate-bounce-soft { animation:none !important; } }
-  </style>
+  .archive-scroll{width:100%;max-width:680px;flex:1;min-height:0;overflow-y:auto;padding:12px 8px 20px}.archive-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px}.archive-polaroid{position:relative;background:#fffdf7;padding:8px 8px 12px;border:1px solid var(--border-color);box-shadow:0 4px 10px #0002;transform:rotate(-1.5deg);margin:0}.archive-polaroid:nth-child(even){transform:rotate(1.5deg)}.archive-polaroid:before{content:"";position:absolute;top:-7px;left:34%;width:32%;height:15px;background:#eacb8eb0;transform:rotate(-4deg);z-index:1;pointer-events:none}.archive-polaroid img{width:100%;aspect-ratio:1/1;object-fit:contain;background:#f4eee5;cursor:zoom-in}.archive-polaroid figcaption{font-size:12px;line-height:1.4;color:#51443f;text-align:center;padding-top:7px}.archive-polaroid small{display:block;font-size:9px;letter-spacing:1px;color:#9b6269;margin-bottom:4px}.archive-story{padding:12px;margin-top:16px;background:var(--card-sub);border:1px solid var(--border-color);border-radius:12px;color:var(--primary-dark);font-size:12px}.archive-lightbox{position:fixed;inset:0;z-index:99999;background:#211a20eF;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;gap:12px;color:white}.archive-lightbox img{max-width:95%;max-height:72vh;object-fit:contain}.archive-lightbox button{background:white;color:#432d38;border-radius:20px;padding:8px 20px}.archive-lightbox p{text-align:center;font-size:14px}
+</style>
 </head>
 
 <body data-theme="sky" class="flex flex-col items-center justify-center p-2.5 sm:p-5 select-none">
@@ -430,19 +431,6 @@
         </div>
 
 
-        <!-- Photo memories use original files committed to this repository. -->
-        <div class="papip-memory-gallery mt-2 w-full max-w-xl" aria-label="Galeri kenangan Papip dan Adek">
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="text-[11px] font-bold" style="color:var(--primary-dark)">📸 Little moments, big love</span>
-            <span id="gallery-counter" class="text-[10px]" style="color:var(--text-muted)">1 / 10</span>
-          </div>
-          <div class="flex items-center justify-center gap-2">
-            <button type="button" class="gallery-arrow interactive-btn" onclick="window.app && window.app.changeGallery(-1)" aria-label="Foto sebelumnya">‹</button>
-            <div class="gallery-photo-frame"><img id="gallery-main-photo" src="./BeautyPlus_20261011101055110_save.jpg" alt="Kenangan Papip dan Adek" loading="lazy" /></div>
-            <button type="button" class="gallery-arrow interactive-btn" onclick="window.app && window.app.changeGallery(1)" aria-label="Foto berikutnya">›</button>
-          </div>
-        </div>
-
         <div class="w-full max-w-xs text-center mb-1">
           <button type="button" class="interactive-btn text-[11px] underline" style="color:var(--primary-dark)" onclick="const a=document.getElementById('local-audio-player'); a.controls=true; a.style.cssText='display:block;width:100%;height:38px'; this.after(a);">Buka pemutar audio manual</button>
           <a class="block text-[10px] underline" style="color:var(--text-muted)" href="./2001x%20-%20Adrian%20Khalif%20Acoustic%20Live%20Cover%20By%20Yurisana%20Septeasa%20Lagu%20Viral%20TikTok.mp3" target="_blank" rel="noopener">Tes file lagu langsung ↗</a>
@@ -603,87 +591,22 @@
       <!-- ====================================================================
            SLIDE 5: 04 FROM A TWEET TO US & NOVEMBER 2026 CALENDAR
            ==================================================================== -->
-      <section id="slide-5" class="slide-panel flex-col justify-center">
-        <div class="flex-1 min-h-0 grid grid-cols-12 gap-3 sm:gap-4 items-center">
-          <div class="col-span-5 h-full flex flex-col justify-between gap-2">
-            <div class="bg-white p-1.5 pb-2 rounded-xl border shadow-sm w-full" style="border-color: var(--border-color);">
-              <div class="grid grid-cols-3 gap-1">
-                <div class="aspect-square bg-slate-100 overflow-hidden rounded-xs">
-                  <img id="strip-photo-0" src="" alt="Strip 1" class="w-full h-full object-cover" />
-                </div>
-                <div class="aspect-square bg-slate-100 overflow-hidden rounded-xs">
-                  <img id="strip-photo-1" src="" alt="Strip 2" class="w-full h-full object-cover" />
-                </div>
-                <div class="aspect-square bg-slate-100 overflow-hidden rounded-xs">
-                  <img id="strip-photo-2" src="" alt="Strip 3" class="w-full h-full object-cover" />
-                </div>
-              </div>
-              <p class="font-handwriting text-xs sm:text-sm font-bold text-center mt-1" style="color: var(--primary-dark);">
-                Papip &amp; Adek ♡
-              </p>
-            </div>
-
-            <div class="flex-1 min-h-0 rounded-2xl p-2 sm:p-2.5 border bg-white shadow-xs flex flex-col justify-center" style="border-color: var(--border-color);">
-              <div class="flex items-center justify-between mb-1">
-                <span id="cal-month-label" class="font-serif-editorial italic text-sm sm:text-base font-bold" style="color: var(--primary-dark);">
-                  November 2026
-                </span>
-                <span class="px-2 py-0.5 rounded-full text-[9px] font-bold" style="background: var(--accent-soft); color: var(--accent);">
-                  🎂 34th!
-                </span>
-              </div>
-              <div class="grid grid-cols-7 text-center text-[8px] sm:text-[9px] font-bold mb-0.5" style="color: var(--text-muted);">
-                <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
-              </div>
-              <div id="cal-grid" class="grid grid-cols-7 text-center text-[9px] sm:text-[11px] font-semibold"></div>
-            </div>
-          </div>
-
-          <div class="col-span-7 h-full min-h-0 flex flex-col justify-between gap-2">
-            <div class="flex-1 min-h-0 rounded-2xl p-3 sm:p-4 border-2 bg-white shadow-sm flex flex-col justify-between overflow-y-auto thin-scroll relative"
-                 style="border-color: var(--border-color);">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-1.5">
-                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold" style="background: var(--card-sub); color: var(--primary-dark);">
-                    𝕏 Reply → Us
-                  </span>
-                  <span class="text-[10px] font-bold" style="color: var(--accent);">@papip &amp; @adek</span>
-                </div>
-
-                <h2 class="font-serif-editorial italic text-xl sm:text-2xl font-bold leading-tight mb-1.5" style="color: var(--primary-dark);">
-                  04 From a Tweet to Us
-                </h2>
-
-                <p class="font-serif-editorial italic text-xs sm:text-sm font-bold mb-1.5" style="color: var(--accent);">
-                  “Who would have thought that replying to one tweet could lead me to you?”
-                </p>
-
-                <p id="tweet-story-display" class="text-[11px] sm:text-xs font-medium text-slate-700 leading-relaxed mb-1.5">
-                  Awalnya cuma sebuah balasan kecil di X. Nggak ada yang tahu kalau percakapan sederhana itu akan jadi awal dari cerita yang sekarang begitu berarti buat Adek. Dari ngobrol, saling mengenal, sampai akhirnya punya panggilan sendiri: Papip dan Adek.
-                </p>
-
-                <p class="font-handwriting text-base sm:text-lg font-bold leading-tight" style="color: var(--primary-dark);">
-                  And if I could go back to that moment, I think I would reply to your tweet all over again. ♡
-                </p>
-              </div>
-            </div>
-
-            <div class="shrink-0 grid grid-cols-2 gap-2">
-              <div class="polaroid-mini -rotate-1 rounded-lg flex items-center gap-2 !p-1.5">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 bg-slate-100 overflow-hidden rounded-xs">
-                  <img id="snap-photo-0" src="" alt="Snap 1" class="w-full h-full object-cover" />
-                </div>
-                <p id="snap-cap-0" class="font-handwriting text-sm sm:text-base text-slate-700 leading-tight truncate">From a tweet on X 𝕏</p>
-              </div>
-              <div class="polaroid-mini rotate-1 rounded-lg flex items-center gap-2 !p-1.5">
-                <div class="w-10 h-10 sm:w-12 sm:h-12 shrink-0 bg-slate-100 overflow-hidden rounded-xs">
-                  <img id="snap-photo-1" src="" alt="Snap 2" class="w-full h-full object-cover" />
-                </div>
-                <p id="snap-cap-1" class="font-handwriting text-sm sm:text-base text-slate-700 leading-tight truncate">Papip &amp; Adek 🤍</p>
-              </div>
-            </div>
-          </div>
-        </div>
+      <section id="slide-5" class="slide-panel flex-col items-center">
+        <header class="text-center shrink-0 mb-2"><span class="text-[10px] font-bold uppercase tracking-widest" style="color:var(--accent)">Private collection · 10 memories</span><h2 class="font-serif-editorial italic text-2xl sm:text-3xl font-bold" style="color:var(--primary-dark)">The Adek &amp; Papip Archives</h2><p class="font-handwriting text-base" style="color:var(--accent)">Koleksi manusia favorit Adek ♡</p></header>
+        <div class="archive-scroll thin-scroll">
+        <div class="archive-grid"><figure class="archive-polaroid"><img src="./BeautyPlus_20261011101055110_save.jpg" alt="Kenangan 1" loading="lazy" onclick="window.app.openMemory(0)" tabindex="0" onkeydown="if(event.key==='Enter')window.app.openMemory(0)"><figcaption><small>MEMORY 01 ♡</small>Bukti bahwa Adek pernah sabar menghadapi Papip.</figcaption></figure>
+<figure class="archive-polaroid"><img src="./BeautyPlus_20261013135200940_save.jpg" alt="Kenangan 2" loading="lazy" onclick="window.app.openMemory(1)" tabindex="0" onkeydown="if(event.key==='Enter')window.app.openMemory(1)"><figcaption><small>MEMORY 02 ♡</small>Papip boleh kudet, tapi jangan kudet soal sayang Adek.</figcaption></figure>
+<figure class="archive-polaroid"><img src="./BeautyPlus_20261031181536847_save.jpg" alt="Kenangan 3" loading="lazy" onclick="window.app.openMemory(2)" tabindex="0" onkeydown="if(event.key==='Enter')window.app.openMemory(2)"><figcaption><small>MEMORY 03 ♡</small>Dua manusia, satu cerita, dan banyak pertanyaan random.</figcaption></figure>
+<figure class="archive-polaroid"><img src="./BeautyPlus_20261114205835764_save.jpg" alt="Kenangan 4" loading="lazy" onclick="window.app.openMemory(3)" tabindex="0" onkeydown="if(event.key==='Enter')window.app.openMemory(3)"><figcaption><small>MEMORY 04 ♡</small>Adek kalau lagi nggak grrrr ternyata manis juga.</figcaption></figure>
+<figure class="archive-polaroid"><img src="./retouch_2026101110002562.png" alt="Kenangan 5" loading="lazy" onclick="window.app.openMemory(4)" tabindex="0" onkeydown="if(event.key==='Enter')window.app.openMemory(4)"><figcaption><small>MEMORY 05 ♡</small>Dokumentasi resmi pasangan paling gemas versi Adek.</figcaption></figure>
+<figure class="archive-polaroid"><img src="./retouch_2026102700135634.jpg" alt="Kenangan 6" loading="lazy" onclick="window.app.openMemory(5)" tabindex="0" onkeydown="if(event.key==='Enter')window.app.openMemory(5)"><figcaption><small>MEMORY 06 ♡</small>Papip, jangan lupa istirahat. Adek masih mau gangguin lama.</figcaption></figure>
+<figure class="archive-polaroid"><img src="./retouch_2026102700244277.jpg" alt="Kenangan 7" loading="lazy" onclick="window.app.openMemory(6)" tabindex="0" onkeydown="if(event.key==='Enter')window.app.openMemory(6)"><figcaption><small>MEMORY 07 ♡</small>Salah satu alasan galeri HP Adek penuh.</figcaption></figure>
+<figure class="archive-polaroid"><img src="./retouch_2026112416243615.jpg" alt="Kenangan 8" loading="lazy" onclick="window.app.openMemory(7)" tabindex="0" onkeydown="if(event.key==='Enter')window.app.openMemory(7)"><figcaption><small>MEMORY 08 ♡</small>Semoga kita nggak pernah capek jadi kita.</figcaption></figure>
+<figure class="archive-polaroid"><img src="./1_20261018_141833_0000.png" alt="Kenangan 9" loading="lazy" onclick="window.app.openMemory(8)" tabindex="0" onkeydown="if(event.key==='Enter')window.app.openMemory(8)"><figcaption><small>MEMORY 09 ♡</small>Limited edition: cuma Papip yang boleh punya Adek.</figcaption></figure>
+<figure class="archive-polaroid"><img src="./Limited Edition For Keenan Only_20261018_134456_0000.png" alt="Kenangan 10" loading="lazy" onclick="window.app.openMemory(9)" tabindex="0" onkeydown="if(event.key==='Enter')window.app.openMemory(9)"><figcaption><small>MEMORY 10 ♡</small>Koleksi kesayangan. Tidak dijual, tidak boleh ditukar.</figcaption></figure></div>
+        <div class="archive-story"><h3 class="font-serif-editorial italic text-lg font-bold">From a Tweet to Us</h3><p id="tweet-story-display">Awalnya cuma sebuah balasan kecil di X. Nggak ada yang tahu kalau percakapan sederhana itu akan jadi awal dari cerita yang sekarang begitu berarti buat Adek.</p><p class="font-handwriting text-lg">I'd reply to your tweet all over again. ♡</p></div>
+        <div class="archive-story"><span id="cal-month-label">November 2026</span><div id="cal-grid" class="grid grid-cols-7 text-center"></div></div>
+        </div><div hidden><img id="strip-photo-0" alt=""><img id="strip-photo-1" alt=""><img id="strip-photo-2" alt=""><img id="snap-photo-0" alt=""><img id="snap-photo-1" alt=""><span id="snap-cap-0"></span><span id="snap-cap-1"></span></div>
       </section>
 
       <!-- ====================================================================
@@ -1906,6 +1829,14 @@
             if (currentSlide > 1) goToSlide(currentSlide - 1, false);
           },
 
+          openMemory: function(i) {
+            const captions = ["Bukti bahwa Adek pernah sabar menghadapi Papip.","Papip boleh kudet, tapi jangan kudet soal sayang Adek.","Dua manusia, satu cerita, dan banyak pertanyaan random.","Adek kalau lagi nggak grrrr ternyata manis juga.","Dokumentasi resmi pasangan paling gemas versi Adek.","Papip, jangan lupa istirahat. Adek masih mau gangguin lama.","Salah satu alasan galeri HP Adek penuh.","Semoga kita nggak pernah capek jadi kita.","Limited edition: cuma Papip yang boleh punya Adek.","Koleksi kesayangan. Tidak dijual, tidak boleh ditukar."];
+            const overlay=document.createElement('div'); overlay.className='archive-lightbox'; overlay.setAttribute('role','dialog');
+            const photo=document.createElement('img'); photo.src=GALLERY_PHOTOS[i]; photo.alt='Memory '+(i+1);
+            const caption=document.createElement('p'); caption.textContent=captions[i];
+            const close=document.createElement('button'); close.textContent='Tutup ♡'; close.onclick=()=>overlay.remove();
+            overlay.append(photo,caption,close); overlay.onclick=e=>{if(e.target===overlay)overlay.remove()}; document.body.append(overlay); close.focus();
+          },
           changeGallery: function (direction) {
             galleryIndex = (galleryIndex + direction + GALLERY_PHOTOS.length) % GALLERY_PHOTOS.length;
             syncGallery();
